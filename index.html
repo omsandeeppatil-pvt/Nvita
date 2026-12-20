@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="description" content="Traditional Indian summer drinks with zero refined sugar — Aam Panna, Lemon Mint Cooler & Muskmelon. Launching in Pune & PCMC.">
 <meta name="theme-color" content="#f7fbf6">
+<link rel="icon" href="assets/Nvita.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/Nvita.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,9 +15,10 @@
 <style>
 :root{--ink:#0e2a22;--ink2:#3f564d;--paper:#f7fbf6;--mint:#1e9e76;--lime:#b6e34a;--mango:#ff7a2f;--berry:#ef4a7b;--line:rgba(14,42,34,.14);--ease:cubic-bezier(.22,1,.36,1);--f:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;--pad:clamp(18px,4vw,28px);--logo:brightness(0) saturate(100%) invert(9%) sepia(24%) saturate(1200%) hue-rotate(107deg) brightness(95%) contrast(95%);color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{overflow-x:hidden;scroll-behavior:smooth;scroll-padding-top:84px;height:100%}
+html{overflow-x:hidden;scroll-behavior:smooth;scroll-padding-top:84px;height:100%;background:var(--paper)}
 html.lock{overflow:hidden}
-body{font:400 1rem/1.55 'DM Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased;min-height:100%;min-height:100dvh}
+html.no-smooth{scroll-behavior:auto}
+body{font:400 1rem/1.55 'DM Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased;min-height:100%;min-height:calc(var(--vh,1vh)*100)}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
@@ -72,7 +75,7 @@ h1,h2,h3{font-family:var(--f);letter-spacing:-.02em}
 .bg:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #25d366;background:#25d366;color:#fff;border-color:#25d366}
 .btn:active{transform:translate(2px,2px);box-shadow:0 0 0 transparent}
 
-.hero{position:relative;min-height:100svh;padding:108px 0 64px;display:flex;align-items:center;overflow:hidden;isolation:isolate;background:radial-gradient(60% 52% at 88% 6%,rgba(182,227,74,.55),transparent 70%),radial-gradient(50% 46% at 4% 96%,rgba(255,122,47,.28),transparent 70%),linear-gradient(#fbfef7,#edf8f1)}
+.hero{position:relative;min-height:100vh;min-height:calc(var(--vh,1vh)*100);padding:108px 0 64px;display:flex;align-items:center;overflow:hidden;isolation:isolate;background:radial-gradient(60% 52% at 88% 6%,rgba(182,227,74,.55),transparent 70%),radial-gradient(50% 46% at 4% 96%,rgba(255,122,47,.28),transparent 70%),linear-gradient(#fbfef7,#edf8f1)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(14,42,34,.16) 1px,transparent 1.3px);background-size:26px 26px;-webkit-mask-image:radial-gradient(70% 70% at 50% 45%,#000,transparent);mask-image:radial-gradient(70% 70% at 50% 45%,#000,transparent)}
 .blob{position:absolute;border-radius:50%;pointer-events:none;z-index:-1;animation:drift 18s ease-in-out infinite;will-change:transform}
 .blob.a{width:46vw;height:46vw;left:-10vw;top:-12vw;background:radial-gradient(rgba(182,227,74,.5),transparent 68%)}
@@ -145,8 +148,8 @@ h1{font-size:clamp(2.6rem,12.8vw,3.7rem)}
 .strip span{margin:0 22px;display:inline-flex;align-items:center;gap:44px}
 .strip span::after{content:"✺";color:var(--lime)}
 
-.scene{position:relative;height:230svh}
-.pin{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;background:#dff0b6}
+.scene{position:relative;height:320vh;height:calc(var(--vh,1vh)*320)}
+.pin{position:sticky;top:0;height:100vh;height:calc(var(--vh,1vh)*100);overflow:hidden;isolation:isolate;background:#dff0b6}
 .ph{position:absolute;inset:-4%;background:center/cover;opacity:clamp(0,calc(1 - var(--a,0)),1);transform:translate3d(0,0,0) scale(calc(1.08 - (1 - var(--a,0))*.05));will-change:opacity,transform}
 .wash{position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,.04) 32%,rgba(14,42,34,.32))}
 .glow{position:absolute;z-index:1;left:62%;top:50%;width:min(70vh,640px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(rgba(255,255,255,.6),transparent 66%)}
@@ -267,11 +270,9 @@ footer{padding:clamp(44px,7vw,70px) 0 24px;overflow:hidden}
 @media(hover:hover) and (pointer:fine){.cur{display:block;position:fixed;left:0;top:0;z-index:9000;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid #fff;mix-blend-mode:difference;pointer-events:none;opacity:0;transition:opacity .3s,width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease),background .3s;will-change:transform}.cur.on{opacity:1}.cur.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:#fff}}
 
 /* ---- mobile full-screen fix: no stray bottom gap, no overscroll bounce showing white ---- */
-html,body{background:var(--paper)}
-@media(max-width:900px){
-  html,body{overscroll-behavior-y:none}
-  footer{padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}
-}
+html,body{background:var(--paper);overscroll-behavior-y:none}
+footer{padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}
+main,footer{position:relative;background:var(--paper)}
 
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}.reveal,.rise,.hbe{opacity:1!important;transform:none!important;translate:none!important}.c,.ac{transform:none!important}.bubbles{display:none}}
 @media(max-width:560px){.partner{margin:0 8px}.pc{padding:24px 18px}}
@@ -435,28 +436,57 @@ const isMobile=innerWidth<=900;
 const ez=(c,t,k)=>{const n=c+(t-c)*k;return Math.abs(t-n)<6e-4?t:n};
 $$('img').forEach(i=>i.decoding='async');
 
+/* never let the browser restore mid/bottom scroll position on reload,
+   and force a true top-of-page start every time */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+R.classList.add('no-smooth');
+scrollTo(0,0);
+addEventListener('pageshow',()=>scrollTo(0,0));
+
+/* real viewport height (fixes mobile browsers over/under-reporting svh,
+   which is what left a stray strip of white at the very bottom) */
+function setVH(){R.style.setProperty('--vh',(innerHeight*0.01)+'px')}
+setVH();addEventListener('resize',setVH);addEventListener('orientationchange',()=>setTimeout(setVH,50));
+
 /* split headline into words → letters */
 $$('[data-s]').forEach(el=>{const t=el.textContent;el.textContent='';let n=0;
 t.split(' ').forEach((w,wi,a)=>{const ws=document.createElement('span');ws.className='w';
 [...w].forEach(ch=>{const c=document.createElement('span');c.className='c';c.style.setProperty('--c',n++);c.textContent=ch;c.setAttribute('aria-hidden','true');ws.appendChild(c)});
 el.appendChild(ws);if(wi<a.length-1)el.appendChild(document.createTextNode(' '))})});
 
-/* loader: bottle fills with real asset progress, curtain lifts */
-const ld=$('#ld'),ld2=$('#ld2'),lq=$('#lq'),pc=$('#pc'),t0=performance.now(),MIN=rm?400:(isMobile?1400:2400);
+/* loader: bottle fills with real asset progress, curtain lifts.
+   The hero entrance animation (.ready) is intentionally NOT tied to the
+   loader timing below — see the IntersectionObserver further down, which
+   fires it as soon as the hero is actually visible. That guarantees the
+   animation always plays and is never skipped by a slow/long loader. */
+const ld=$('#ld'),ld2=$('#ld2'),lq=$('#lq'),pc=$('#pc'),t0=performance.now(),MIN=rm?350:(isMobile?900:1600);
 const extra=['AamPanha-Bg.png','lemon-bg.jpg','MuskMellon-Bg.png'].map(s=>{const i=new Image();i.src='assets/'+s;return i});
 const imgs=$$('img').filter(i=>!i.closest('#ld')).concat(extra);
 let done=0,all=document.readyState==='complete',shown=0,out=false;const tot=imgs.length||1;
 imgs.forEach(i=>{const ok=()=>done++;i.complete?ok():(i.addEventListener('load',ok,{once:true}),i.addEventListener('error',ok,{once:true}))});
-addEventListener('load',()=>all=true);setTimeout(()=>{all=true;done=tot},6000);
-function leave(){if(out)return;out=true;ld.classList.add('exit');
-setTimeout(()=>{ld.classList.add('lift');ld2.classList.add('lift');R.classList.remove('lock');
-setTimeout(()=>document.body.classList.add('ready'),rm?0:420);
+addEventListener('load',()=>all=true);setTimeout(()=>{all=true;done=tot},3200);
+function leave(){if(out)return;out=true;scrollTo(0,0);ld.classList.add('exit');
+setTimeout(()=>{ld.classList.add('lift');ld2.classList.add('lift');R.classList.remove('lock');scrollTo(0,0);
+R.classList.remove('no-smooth');
 setTimeout(()=>{ld.classList.add('gone');ld2.classList.add('gone')},1700)},rm?0:650)}
 function tick(n){const tp=cl((n-t0)/MIN,0,1),rp=all?1:Math.min(.95,done/tot),t=Math.min(tp,rp);
-shown+=(t-shown)*.09;if(t-shown<.0015)shown=t;
+shown+=(t-shown)*.12;if(t-shown<.0015)shown=t;
 lq.style.transform=`translateY(${(262-shown*258).toFixed(1)}px)`;pc.textContent=Math.round(shown*100);
-shown>=1?setTimeout(leave,300):requestAnimationFrame(tick)}
+shown>=1?setTimeout(leave,220):requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
+
+/* hero entrance animation: triggers the moment the hero section is on
+   screen, completely independent of the loader's own timing. This fixes
+   the case where the loader took long enough that the user had already
+   scrolled past the hero before .ready was ever added. */
+const heroEl=$('#home');
+const heroReadyObs=new IntersectionObserver(es=>{
+  if(es[0].isIntersecting){document.body.classList.add('ready');heroReadyObs.disconnect()}
+},{threshold:.15});
+heroReadyObs.observe(heroEl);
+/* safety net: if for any reason the observer never fires (e.g. hero is
+   somehow not observed in time), force it in shortly after load anyway */
+setTimeout(()=>document.body.classList.add('ready'),rm?0:1200);
 
 /* menu */
 const bg=$('#burger'),menu=$('#menu'),nav=$('#nav');
@@ -490,32 +520,43 @@ const hero=$('#home'),sc=$('#products'),pin=$('.pin'),its=$$('.it'),tabs=$$('.ta
 const scr=$$('[data-scrub]').map(el=>({el,c:0,t:0,on:false,was:false}));
 let vh=innerHeight,hH=1,hT=0,hC=0,sT=0,sC=0,mx=0,my=0,mxC=0,myC=0,run=false;
 const heroLerp=rm?1:(isMobile?.16:.11);
-const sceneLerp=rm?1:(isMobile?.14:.1);
+const STOPS=3; // Aam Panna, Lemon Mint, Muskmelon
 const meas=()=>{vh=innerHeight;hH=hero.offsetHeight||1};
 function read(){hT=cl(scrollY/(hH*.9),0,1);
 const r=sc.getBoundingClientRect(),span=Math.max(1,r.height-pin.offsetHeight);
-sT=cl((cl(-r.top/span,0,1)-.015)/.97,0,1)*2;
+/* 0..(STOPS-1) across the FULL pin span, no squeeze — this guarantees the
+   last stop (muskmelon) gets just as much scroll distance as the others.
+   This value is NOT lerped: it is driven 1:1 by scroll position, because
+   the pin's unstick point is purely geometric (CSS position:sticky) and
+   independent of any JS smoothing — if the visual value lagged behind the
+   real scroll position, the page could scroll past the pin before the
+   last bottle finished settling in. Easing instead happens only in the
+   dwell() curve below (a position-based smoothstep, not a time-based lerp),
+   so the visuals always exactly match how far the user has scrolled. */
+sT=cl(-r.top/span,0,1)*(STOPS-1);
+sC=sT;
 for(const s of scr){const b=s.el.getBoundingClientRect();s.on=b.bottom>-200&&b.top<vh+200;
 if(s.on){s.t=cl((b.top+b.height/2-vh/2)/(vh/2+b.height/2),-1,1);if(!s.was)s.c=s.t}s.was=s.on}}
 /* smoothstep-based dwell curve: each integer stop gets a wide flat "settled"
-   plateau and a short eased transition window — removes the "stuck between
-   bottles" feeling, because the transition zone is brief and eased while
-   the resting zone is long and calm */
+   plateau and a short eased transition window on either side. Because sC
+   now equals sT exactly (no time lag), this curve only shapes HOW each
+   transition eases visually — it can never cause the pin to release before
+   a bottle has visually finished arriving. */
 function dwell(f){
-  f=cl(f,0,2);
+  f=cl(f,0,STOPS-1);
   const i=Math.floor(f),frac=f-i;
-  if(i>=2)return 2;
-  const u=cl((frac-.12)/.5,0,1);
+  if(i>=STOPS-1)return STOPS-1;
+  const u=cl((frac-.1)/.8,0,1);
   const eased=u*u*(3-2*u);
   return i+eased;
 }
 function apply(f){for(const el of its){const d=+el.dataset.i-f;el.style.setProperty('--d',d.toFixed(3));el.style.setProperty('--a',Math.min(1,Math.abs(d)).toFixed(3))}
 const x=Math.round(f);tabs.forEach((t,i)=>t.classList.toggle('on',i===x))}
 function frame(){
-hC=ez(hC,hT,heroLerp);sC=ez(sC,sT,sceneLerp);mxC=ez(mxC,mx,.07);myC=ez(myC,my,.07);
+hC=ez(hC,hT,heroLerp);mxC=ez(mxC,mx,.07);myC=ez(myC,my,.07);
 hero.style.setProperty('--hp',hC.toFixed(4));hero.style.setProperty('--mx',mxC.toFixed(3));hero.style.setProperty('--my',myC.toFixed(3));
-apply(dwell(sC));pin.style.setProperty('--lag',cl((sT-sC)*2.2,-1,1).toFixed(3));
-let mv=hC!==hT||sC!==sT||mxC!==mx||myC!==my;
+apply(dwell(sC));pin.style.setProperty('--lag','0');
+let mv=hC!==hT||mxC!==mx||myC!==my;
 for(const s of scr){if(!s.on)continue;const n=ez(s.c,s.t,rm?1:.12);
 if(n!==s.c||!s.el.style.getPropertyValue('--pc')){s.c=n;s.el.style.setProperty('--pc',n.toFixed(4))}if(n!==s.t)mv=true}
 run=mv;if(mv)requestAnimationFrame(frame)}
@@ -530,7 +571,7 @@ addEventListener('scroll',onScroll,{passive:true});
 const re=()=>{meas();read();kick()};addEventListener('resize',re);addEventListener('load',re);
 document.fonts&&document.fonts.ready.then(re);
 tabs.forEach((t,i)=>t.addEventListener('click',()=>{const r=sc.getBoundingClientRect(),span=Math.max(1,r.height-pin.offsetHeight);
-scrollTo({top:scrollY+r.top+(.015+(i/2)*.97)*span+1,behavior:rm?'auto':'smooth'})}));
+scrollTo({top:scrollY+r.top+(i/(STOPS-1))*span+1,behavior:rm?'auto':'smooth'})}));
 
 /* marquee: speeds up and skews with scroll velocity */
 const tr=$('.tr'),strip=$('.strip');
