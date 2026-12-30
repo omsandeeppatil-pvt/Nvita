@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Traditional Indian summer drinks with no refined sugar: Aam Panna, Lemon Mint Cooler and Muskmelon. Launching 2027.">
 <meta name="theme-color" content="#f7fbf6">
-<link rel="icon" href="assets/Nvita.webp" type="image/webp">
-<link rel="apple-touch-icon" href="assets/Nvita.webp">
+<link rel="icon" href="assets/Nvita.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/Nvita.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -250,6 +250,9 @@ h1{font-size:clamp(2.6rem,12.8vw,3.7rem)}
 .wy-o{--rx:min(calc(var(--bh)*.56),39vw);--ry:calc(var(--bh)*.17);--os:clamp(34px,calc(var(--bh)*.17),76px);position:absolute;left:50%;top:50%;width:var(--os);height:var(--os);margin:calc(var(--os)/-2);display:grid;place-items:center;animation:wyOrb 11s linear infinite;animation-delay:calc(var(--n)*-11s/6);translate:calc(var(--px,0)*18px) calc(var(--py,0)*14px)}
 .wy-o svg{width:100%;height:100%;filter:drop-shadow(0 6px 5px rgba(14,42,34,.25))}
 .why:not(.live) .wy-o{display:none}
+/* reduced motion: scroll scenes still play, looping decorations hold still */
+.why.calm .wy-o{animation:wyOrb 11s linear infinite paused!important;animation-delay:calc(var(--n)*-11s/6)!important}
+.why.calm .wy-rip{animation:wyRip 3.6s ease-out infinite paused!important;animation-delay:var(--dl)!important}
 .wy-word{translate:calc(-50% + (.6 - var(--k))*30vw + var(--px,0)*-22px) 0}
 .wy-drop{position:absolute;z-index:5;left:50%;top:50%;width:13px;height:13px;margin:-6px;border-radius:50% 50% 50% 0;background:var(--dc);pointer-events:none}
 .wy-num span{display:inline-block}
@@ -804,19 +807,20 @@ $('.toast',f).classList.add('show');f.reset()});
 })();
 
 /* Why NVITA scroll story */
-(()=>{const w=document.getElementById('why');if(!w||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+(()=>{const w=document.getElementById('why');if(!w)return;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;w.classList.toggle('calm',calm);
 const sc=[...w.querySelectorAll('.wy-sc')],tb=[...w.querySelectorAll('.wy-tabs button')],st=w.querySelector('.wy-stage'),U=3.35;
 w.classList.add('live');
 const c=v=>Math.min(1,Math.max(0,v)),sm=v=>v*v*(3-2*v);let q=0;
 let cur=-1;
-const splash=(s,x=0)=>{const a=s.querySelector('.wy-art'),n=innerWidth<600?14:24;for(let i=0;i<n;i++){const d=document.createElement('i'),g=i/n*6.283,m=Math.min(innerWidth*.42,110+Math.random()*130);d.className='wy-drop';a.appendChild(d);
+const splash=(s,x=0)=>{if(calm)return;const a=s.querySelector('.wy-art'),n=innerWidth<600?14:24;for(let i=0;i<n;i++){const d=document.createElement('i'),g=i/n*6.283,m=Math.min(innerWidth*.42,110+Math.random()*130);d.className='wy-drop';a.appendChild(d);
 d.animate([{transform:`rotate(${g}rad)`,opacity:1},{transform:`translate(${Math.cos(g)*m}px,${Math.sin(g)*m+x}px) rotate(${g+2}rad) scale(.3)`,opacity:0}],{duration:800+Math.random()*500,easing:'cubic-bezier(.15,.7,.3,1)'}).onfinish=()=>d.remove()}};
 sc.forEach((s,i)=>{s.querySelector('.wy-art').addEventListener('click',()=>splash(s,60));
 if(i){const e=s.querySelector('.wy-num');e.innerHTML=[...e.textContent].map((l,j)=>`<span style="--c:${j}">${l}</span>`).join('')}});
 const num=sc[0].querySelector('.wy-num');num.textContent='0%';
 const on=a=>{if(a===cur)return;cur=a;const s=sc[a],first=!s.classList.contains('seen');s.classList.add('seen');splash(s,40);
 if(!a&&first){const z=performance.now(),go=n=>{const p=c((n-z)/1300);num.textContent=Math.round(100*(1-(1-p)**3))+'%';if(p<1)requestAnimationFrame(go)};requestAnimationFrame(go)}};
-st.addEventListener('pointermove',e=>{st.style.setProperty('--px',(e.clientX/innerWidth-.5).toFixed(2));st.style.setProperty('--py',(e.clientY/innerHeight-.5).toFixed(2))},{passive:true});
+if(!calm)st.addEventListener('pointermove',e=>{st.style.setProperty('--px',(e.clientX/innerWidth-.5).toFixed(2));st.style.setProperty('--py',(e.clientY/innerHeight-.5).toFixed(2))},{passive:true});
 const cp=sc.map(s=>s.querySelector('.wy-copy')),eq=()=>{cp.forEach(e=>e.style.minHeight='');const h=Math.max(...cp.map(e=>e.offsetHeight));cp.forEach(e=>e.style.minHeight=h+'px')};
 eq();addEventListener('resize',eq);if(document.fonts)document.fonts.ready.then(eq);
 const bg=sc.map((s,i)=>{const b=document.createElement('i');b.className='wy-bg wy'+(i+1);st.insertBefore(b,sc[0]);return b});
@@ -836,7 +840,7 @@ tb[i].style.setProperty('--f',c(t-i+.5).toFixed(3))});
 w.classList.toggle('dark',t>2.75);if(r.top<innerHeight*.5)on(Math.min(3,Math.max(0,Math.floor(t+.25))))}
 const req=()=>{q=q||requestAnimationFrame(run)};
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
-tb.forEach((b,i)=>b.onclick=()=>scrollTo({top:scrollY+w.getBoundingClientRect().top+(i&&i+.15)/U*(w.offsetHeight-st.offsetHeight)+1,behavior:'smooth'}));
+tb.forEach((b,i)=>b.onclick=()=>scrollTo({top:scrollY+w.getBoundingClientRect().top+(i&&i+.15)/U*(w.offsetHeight-st.offsetHeight)+1,behavior:calm?'auto':'smooth'}));
 run()})();
 </script>
 </body>
