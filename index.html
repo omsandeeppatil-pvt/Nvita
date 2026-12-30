@@ -764,10 +764,24 @@ scTop=scRect.top+y0;scH=scRect.height;
 docH=Math.max(1,R.scrollHeight-vh);
 for(const o of scrB){const b=o.el.getBoundingClientRect();o.top=b.top+y0;o.h=b.height}
 }
+/* fSmooth is the scene position actually drawn on screen. It eases toward fGoal
+   (the raw value scroll position implies) every frame, and never jumps. While the
+   user is actively scrolling, fGoal follows scroll directly for a responsive feel.
+   Once scroll has been idle for IDLE_MS, fGoal snaps to the nearest whole scene
+   (0, 1 or 2) so the section always settles on a clean flavor instead of resting
+   mid-transition between two bottles. */
+const IDLE_MS=140,SETTLE_TAU=rm?1:95;
+let fSmooth=0,fGoal=0,fInit=false,idleTimer=0,scrolling=false;
+function scheduleIdle(){clearTimeout(idleTimer);scrolling=true;idleTimer=setTimeout(()=>{scrolling=false;queue()},IDLE_MS)}
 let raf=0,tgt=scrollY,lastT=0;
-function frame(now){raf=0;const y=tgt,vhc=vh;
+function frame(now){raf=0;const y=tgt,vhc=vh,dtMs=Math.min(50,now-lastT||16);
 hero.style.setProperty('--hp',cl(y/(heroH*.9),0,1));
-const raw=cl(-(scTop-y)/Math.max(1,scH-pinH),0,1)*2,i=Math.floor(raw),u=cl((raw-i-.1)/.8,0,1),f=Math.min(2,i+u*u*(3-2*u));
+const raw=cl(-(scTop-y)/Math.max(1,scH-pinH),0,1)*2,i=Math.floor(raw),u=cl((raw-i-.1)/.8,0,1),fRaw=Math.min(2,i+u*u*(3-2*u));
+const inScene=y+vhc>scTop&&y<scTop+scH;
+fGoal=(scrolling||!inScene)?fRaw:Math.round(fRaw);
+fSmooth=fInit?fSmooth+(fGoal-fSmooth)*(1-Math.exp(-dtMs/SETTLE_TAU)):fGoal;fInit=true;
+if(Math.abs(fGoal-fSmooth)<.002)fSmooth=fGoal;
+const f=fSmooth;
 for(const el of its){const d=el.dataset.i-f;el.style.setProperty('--d',d);el.style.setProperty('--a',Math.min(1,Math.abs(d)))}
 tabs.forEach((t,n)=>t.classList.toggle('on',n===Math.round(f)));
 for(const o of scrB){const mid=o.top-y+o.h/2-vhc/2;o.el.style.setProperty('--pc',cl(mid/(vhc/2+o.h/2),-1,1))}
@@ -775,13 +789,14 @@ nav.classList.toggle('solid',y>20);
 prog.style.setProperty('--sp',y/docH);
 if(!menu.classList.contains('open')){if(y>ly+6&&y>140)nav.classList.add('hide');else if(y<ly-6||y<80)nav.classList.remove('hide')}ly=y;
 let more=false;
-if(window.__whyTick)more=window.__whyTick(now,lastT);
+if(window.__whyTick)more=window.__whyTick(now,lastT,scrolling);
 lastT=now;
-if(tgt!==scrollY||more)raf=requestAnimationFrame(frame)}
+if(tgt!==scrollY||more||Math.abs(fGoal-fSmooth)>.002)raf=requestAnimationFrame(frame)}
 const queue=()=>{tgt=scrollY;if(!raf)raf=requestAnimationFrame(frame)};
+const onScroll=()=>{scheduleIdle();queue()};
 let remeasureRaf=0;
 const onResize=()=>{if(remeasureRaf)return;remeasureRaf=requestAnimationFrame(()=>{remeasureRaf=0;measure();queue()})};
-addEventListener('scroll',queue,{passive:true});
+addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',onResize,{passive:true});
 addEventListener('load',()=>{measure();queue()});
 measure();queue();
@@ -855,10 +870,16 @@ const bg=sc.map((s,i)=>{const b=document.createElement('i');b.className='wy-bg w
    issued from a scroll handler are the single biggest cause of dropped frames. */
 let pos=null,wTop=0,wH=0,stH=0,wVisible=false;
 function measureWhy(){const r=w.getBoundingClientRect(),y0=scrollY;wTop=r.top+y0;wH=w.offsetHeight;stH=st.offsetHeight}
-function tickWhy(now,last){const y=scrollY;
+function tickWhy(now,last,scrolling){const y=scrollY;
 wVisible=(y+innerHeight>wTop)&&(y<wTop+wH);
 if(!wVisible){pos=null;return false}
-const goal=c((y-wTop)/Math.max(1,wH-stH))*U,dt=Math.min(50,now-last||16);
+const rawGoal=c((y-wTop)/Math.max(1,wH-stH))*U;
+/* Scene stops sit at t=0,1,2,3 (one per .wy-sc). While the user is actively
+   scrolling, follow the raw position for a responsive feel. Once scroll goes
+   idle, snap the goal to the nearest stop so the story always settles on a
+   whole scene instead of freezing mid-crossfade. */
+const goal=scrolling?rawGoal:Math.min(3,Math.max(0,Math.round(rawGoal)));
+const dt=Math.min(50,now-last||16);
 pos=pos===null?goal:pos+(goal-pos)*(1-Math.exp(-dt/120));
 if(Math.abs(goal-pos)<.001)pos=goal;
 const t=pos,needsMore=Math.abs(goal-pos)>.001;
