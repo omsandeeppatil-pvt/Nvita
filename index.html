@@ -179,47 +179,100 @@ h1{font-size:clamp(2.6rem,12.8vw,3.7rem)}
 .reveal{opacity:0;translate:0 24px;transition:opacity .7s calc(var(--i,0)*70ms),translate .85s var(--ease) calc(var(--i,0)*70ms)}
 .reveal.in{opacity:1;translate:0 0}
 
-/* ===== Why NVITA: expanding flavour panels ===== */
-.ax{display:flex;gap:12px;height:580px}
-.pn{position:relative;flex:1;min-width:0;overflow:hidden;isolation:isolate;border-radius:36px;border:2px solid var(--ink);background:var(--c);cursor:pointer;transition:flex-grow .8s var(--ease),border-radius .8s var(--ease)}
-.pn.on{flex-grow:4;border-radius:52px}
-.pn:nth-child(1){--c:#b6e34a}.pn:nth-child(2){--c:#ff9a55}.pn:nth-child(3){--c:#5fd3ac}.pn:nth-child(4){--c:#ff7da2}
-.pn::before{content:"";position:absolute;z-index:-1;width:520px;height:520px;right:-120px;top:-60px;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,.35) 0 2px,transparent 2px 34px);animation:pulse 8s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.12)}}
-.big{position:absolute;left:24px;top:14px;font:800 clamp(4rem,9vw,8.5rem)/1 var(--f);letter-spacing:-.06em;color:#fff;white-space:nowrap;opacity:0;translate:-40px 0;transition:opacity .5s,translate .8s var(--ease)}
-.pn.on .big{opacity:1;translate:0 0;transition-delay:.2s}
-.pb{position:absolute;right:50%;translate:50% 0;bottom:110px;transition:right .8s var(--ease),bottom .8s var(--ease),rotate .8s var(--ease),scale .8s var(--ease);rotate:-12deg;scale:.75}
-.pb img{height:330px;width:auto;max-width:none;filter:drop-shadow(0 26px 22px rgba(14,42,34,.35))}
-.pn.on .pb{right:23%;bottom:44px;rotate:8deg;scale:1.18}
-.pn.on .lit{animation:bob 5s ease-in-out infinite}
-.pt{position:absolute;z-index:4;left:24px;bottom:28px;width:min(290px,52%);padding:22px;border-radius:26px;background:#fff;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);opacity:0;translate:0 30px;pointer-events:none;transition:opacity .3s,translate .6s var(--ease)}
-.pt h3{font-size:1.5rem;line-height:1.1;margin-bottom:8px}
-.pt p{color:var(--ink2);font-size:.95rem;margin-bottom:14px}
-.pt span{display:inline-block;font-size:.76rem;font-weight:700;padding:8px 14px;border-radius:99px;background:var(--ink);color:var(--paper)}
-.pn.on .pt{opacity:1;translate:0 0;transition-delay:.25s}
-.vt{position:absolute;left:0;right:0;bottom:30px;text-align:center;font:800 1.15rem/1.1 var(--f);padding:0 8px;transition:opacity .3s}
-.pn.on .vt{opacity:0}
-.why{height:380vh;height:380svh}
-.wpin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:80px;padding-bottom:16px;overflow:hidden}
-.wpin>.wrap{display:flex;flex-direction:column}
-.wpin .sech{margin-bottom:22px}
-.wpin .ax{height:min(580px,calc(100svh - 270px));min-height:340px}
-.wa{transition:opacity .3s}
-body.inwhy .wa{opacity:0;pointer-events:none}
-@media(max-width:860px){
-.wpin{justify-content:flex-start}
-.wpin>.wrap{height:100%}
-.wpin .sech{margin-bottom:12px}.wpin .sech h2{font-size:2rem}.wpin .sech p{display:none}
-.wpin .ax{flex-direction:column;flex:1;height:auto;min-height:0;gap:8px}
-.pn{flex:0 0 58px;border-radius:22px;transition:flex-grow .7s var(--ease),flex-basis .7s var(--ease)}
-.pn.on{flex:1 1 58px;border-radius:32px}
-.vt{bottom:auto;top:17px;text-align:left;padding-left:22px}
-.pb{opacity:0;right:-20px;translate:0;top:10px;bottom:auto;transition:opacity .3s,right .8s var(--ease),rotate .8s var(--ease)}
-.pn.on .pb{opacity:1;right:12%;bottom:auto;scale:1;transition-delay:.25s}
-.pb img{height:clamp(100px,21svh,210px)}
-.pt{left:10px;right:10px;bottom:10px;width:auto;padding:14px 16px}
-.pt h3{font-size:1.25rem}.pt p{font-size:.88rem;margin-bottom:10px}
-.big{font-size:3rem;left:18px;top:18px}}
+/* ===== Why NVITA: scroll story ===== */
+.why{position:relative;background:var(--paper)}
+.wy-stage{position:relative}
+.wy-head{text-align:center;padding:64px var(--pad) 24px}
+.wy-head h2{font:800 clamp(2.1rem,4.6vw,3.3rem)/1.04 var(--f)}
+.wy-head p{color:var(--ink2);margin-top:6px}
+.wy-sc{--k:1;--s:1;--e:1;position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-rows:auto auto;gap:14px;padding:28px var(--pad) 40px;background:linear-gradient(160deg,var(--a),var(--b));color:var(--ink)}
+.wy1{--a:#eefbc4;--b:#8fd35f}.wy2{--a:#ffe0c2;--b:#ff9142}.wy3{--a:#fffbd0;--b:#ffd438}.wy4{--a:#14402f;--b:#081c16;color:#f7fbf6}
+.wy-art{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:0;--bh:clamp(170px,36svh,330px)}
+.wy-b{position:relative;z-index:2;flex:none}
+.wy-b .lit{animation:wyBob 4.5s ease-in-out infinite;margin:0 auto}
+.wy-b img{height:var(--bh);width:auto;max-width:none;filter:drop-shadow(0 18px 16px rgba(14,42,34,.4))}
+.wy-word{position:absolute;z-index:0;top:12%;left:50%;white-space:nowrap;font:800 clamp(6rem,26vw,20rem)/1 var(--f);letter-spacing:-.05em;color:rgba(255,255,255,.62);translate:calc(-50% + (.6 - var(--k))*30vw) 0;pointer-events:none}
+.wy4 .wy-word{color:rgba(182,227,74,.16)}
+.wy-copy{position:relative;z-index:3;text-align:center;align-self:center;translate:0 calc((1 - var(--s))*30px)}
+.wy-num{font:800 clamp(2.7rem,7vw,6rem)/.95 var(--f);letter-spacing:-.045em}
+.wy-copy h3{font:800 clamp(1.15rem,2.2vw,1.8rem)/1.15 var(--f);margin-top:6px}
+.wy-copy p{font-size:clamp(.88rem,1.2vw,1.06rem);line-height:1.45;max-width:38ch;margin:6px auto 0}
+.wy-copy ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:12px}
+.wy-copy li{font-size:.76rem;font-weight:700;padding:7px 13px;border-radius:99px;background:var(--ink);color:#fff;opacity:clamp(0,(var(--k) - .22 - var(--j)*.09)*6,1);translate:0 calc(clamp(0,(.39 + var(--j)*.09 - var(--k))*6,1)*18px)}
+.wy4 li{background:var(--lime);color:var(--ink)}
+/* 1: juice pours up behind the mango bottle */
+.wy-juice{position:absolute;z-index:1;left:50%;bottom:0;width:min(78vw,430px);aspect-ratio:1;translate:-50% 0;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.45);border:6px solid #fff}
+.wy-juice i{position:absolute;width:220%;height:220%;left:-60%;top:calc(100% - var(--s)*68%);border-radius:43%;background:#4fae4a;animation:wySpin 9s linear infinite}
+.wy-juice i+i{background:rgba(182,227,74,.75);animation-duration:6s;margin-top:4%}
+.wy1 .wy-b{translate:0 calc((1 - var(--s))*45%)}
+/* 2: bottle stands up and sugar cubes get thrown off */
+.wy-cube{position:absolute;z-index:1;left:50%;top:50%;width:clamp(18px,4vw,34px);aspect-ratio:1;border-radius:6px;background:linear-gradient(135deg,#fff,#ffe9d6);box-shadow:0 8px 14px rgba(120,50,0,.25);translate:calc(var(--x)*(.25 + var(--k))) calc(var(--y)*(.25 + var(--k)));rotate:calc(var(--k)*400deg);opacity:calc(1.6 - var(--k)*1.7)}
+/* 3: lemon spins in with water ripples */
+.wy-rip{position:absolute;z-index:1;left:50%;top:50%;width:var(--bh);aspect-ratio:1;margin:calc(var(--bh)/-2) 0 0 calc(var(--bh)/-2);border-radius:50%;border:3px solid #fff;animation:wyRip 3.6s ease-out infinite;animation-delay:var(--dl)}
+/* 4: all three fan out, speed lines rush past */
+.wy4 .wy-art{--bh:min(46svh,74vw,420px)}
+.wy4 .wy-art::before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,rgba(182,227,74,.28),transparent)}
+.wy4 .wy-b{margin:0 calc(var(--bh)*-.15);translate:calc(var(--d)*(var(--s) - 1)*55%) 0;rotate:calc(var(--d)*var(--s)*8deg)}
+.wy4 .wy-b:nth-of-type(2){z-index:3;scale:calc(1 + var(--s)*.1)}
+.wy-tabs{display:none}
+/* pinned mode (added by script) */
+.why.live{height:430vh;height:430svh}
+.live .wy-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.live .wy-head{position:absolute;z-index:8;left:0;right:0;top:calc(80px + env(safe-area-inset-top,0px));padding-top:0;padding-bottom:0;pointer-events:none}
+.live .wy-head h2{font-size:clamp(1.5rem,3vw,2.4rem)}
+.live .wy-head p{font-size:.82rem;line-height:1.35;margin-top:2px}
+.live.dark .wy-head h2,.live.dark .wy-head p{color:#f7fbf6}
+.live .wy-sc{position:absolute;inset:0;grid-template-rows:minmax(0,1fr) auto;gap:10px;padding-top:calc(152px + env(safe-area-inset-top,0px));padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.live .wy-tabs{display:flex;gap:6px;position:absolute;z-index:9;left:12px;right:76px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto}
+.wy-tabs button{flex:1;border:0;cursor:pointer;border-radius:99px;padding:11px 2px;font:700 .7rem 'DM Sans',sans-serif;color:var(--ink);background:linear-gradient(90deg,var(--lime) calc(var(--f,0)*100%),#fff 0);box-shadow:0 4px 12px rgba(14,42,34,.25)}
+@media(min-width:861px){
+.wy-sc,.live .wy-sc{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);column-gap:4vw;padding-left:max(var(--pad),calc(50% - 560px));padding-right:max(var(--pad),calc(50% - 560px))}
+.wy-art{--bh:min(58svh,500px);min-height:440px;grid-row:1;grid-column:2;align-items:center}
+.live .wy-art{min-height:0}
+.wy-copy{grid-row:1;grid-column:1;text-align:left}.wy-copy p{margin-left:0}.wy-copy ul{justify-content:flex-start}
+.wy2 .wy-art,.wy4 .wy-art{grid-column:1}.wy2 .wy-copy,.wy4 .wy-copy{grid-column:2}
+.wy4 .wy-art{--bh:min(56svh,38vw,500px)}
+.wy-juice{bottom:50%;translate:-50% 50%}}
+@media(max-height:500px) and (orientation:landscape){
+.live .wy-head{display:none}
+.live .wy-sc{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);padding-top:76px;padding-bottom:58px}
+.live .wy-art{--bh:55svh}.live .wy4 .wy-art{--bh:min(60svh,36vw)}.live .wy-copy p{display:none}.live .wy-num{font-size:2.2rem}}
+@keyframes wyBob{50%{translate:0 -10px}}
+@keyframes wySpin{to{rotate:360deg}}
+@keyframes wyRip{from{scale:.35;opacity:1}to{scale:1.7;opacity:0}}
+.wy-art{align-items:center;cursor:pointer;-webkit-user-select:none;user-select:none}
+.wy-juice{width:calc(var(--bh)*1.02);max-width:88vw;bottom:50%;translate:-50% 50%}
+.wy-rays{position:absolute;z-index:0;left:50%;top:50%;width:calc(var(--bh)*1.9);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.55) 0 9deg,transparent 9deg 22.5deg);-webkit-mask:radial-gradient(#000 20%,transparent 68%);mask:radial-gradient(#000 20%,transparent 68%);animation:wySpin 30s linear infinite}
+.wy-rib{position:absolute;z-index:0;left:-30vw;right:-30vw;top:64%;rotate:-7deg;overflow:hidden;background:var(--ink);color:var(--lime);padding:7px 0;font:800 .9rem var(--f);white-space:nowrap}
+.wy-rib div{width:max-content;animation:wyRun 24s linear infinite}
+.wy-badge{position:absolute;z-index:4;right:0;top:0;width:clamp(66px,9vw,116px);border-radius:50%;background:#fff;fill:var(--ink);font:700 9.5px 'DM Sans',sans-serif;animation:wySpin 12s linear infinite;box-shadow:0 8px 18px rgba(14,42,34,.25)}
+.wy-badge .st{font-size:30px;text-anchor:middle;fill:var(--mango)}
+.wy-o{--rx:min(calc(var(--bh)*.56),39vw);--ry:calc(var(--bh)*.17);--os:clamp(34px,calc(var(--bh)*.17),76px);position:absolute;left:50%;top:50%;width:var(--os);height:var(--os);margin:calc(var(--os)/-2);display:grid;place-items:center;animation:wyOrb 11s linear infinite;animation-delay:calc(var(--n)*-11s/6);translate:calc(var(--px,0)*18px) calc(var(--py,0)*14px)}
+.wy-o svg{width:100%;height:100%;filter:drop-shadow(0 6px 5px rgba(14,42,34,.25))}
+.why:not(.live) .wy-o{display:none}
+.wy-word{translate:calc(-50% + (.6 - var(--k))*30vw + var(--px,0)*-22px) 0}
+.wy-drop{position:absolute;z-index:5;left:50%;top:50%;width:13px;height:13px;margin:-6px;border-radius:50% 50% 50% 0;background:var(--dc);pointer-events:none}
+.wy-num span{display:inline-block}
+.live .wy-num span,.live .wy1 .wy-num,.live .wy-copy h3{opacity:0;transform:translateY(35%) scale(.9);transition:opacity .7s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--c,0)*45ms)}
+.live .wy-sc.seen .wy-num span,.live .wy1.seen .wy-num,.live .wy-sc.seen h3{opacity:1;transform:none}
+.live .wy-copy{opacity:var(--co,1);transform:translateY(calc((1 - var(--co,1))*24px))}
+.wy-bg{display:none;position:absolute;inset:0;background:linear-gradient(160deg,var(--a),var(--b))}
+.live .wy-bg{display:block}.live .wy-sc{background:none}
+.live .wy-b{clip-path:inset(var(--ct,-15%) -30% var(--cb,-15%) -30%);opacity:var(--bo,1)}
+.live .wy-art>:not(.wy-b):not(.wy-ring){filter:opacity(var(--co,1))}
+.wy-ring{position:absolute;z-index:4;left:50%;top:calc(50% - var(--bh)/2 + (1 - var(--e))*var(--bh));width:calc(var(--bh)*.44);height:calc(var(--bh)*.09);translate:-50% -50%;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-bottom:4px solid #fff;box-shadow:0 5px 16px rgba(255,255,255,.85);opacity:min(1,var(--e)*8,(1 - var(--e))*8);pointer-events:none}
+.live .wy-sc.idle .wy-b .lit{animation-play-state:running}
+@media(min-width:861px){.live .wy-sc .wy-art{grid-column:2}.live .wy-sc .wy-copy{grid-column:1}}
+.wy-head h2,.wy-head p{transition:color .45s ease}
+.wy-o{transition:translate .5s var(--ease)}
+.live .wy-sc.idle *{animation-play-state:paused}
+.live .wy-art{container-type:size;align-self:stretch}
+.live .wy-art>*{--bh:min(90cqh,82cqw,500px)}
+.live .wy4 .wy-art>*{--bh:min(90cqh,82cqw,500px)}
+@media(max-width:860px){.live .wy-sc{padding-left:16px;padding-right:16px}}
+@media(max-width:860px) and (max-height:720px){.live .wy-head p{display:none}.live .wy-sc{padding-top:126px;padding-bottom:68px}.live .wy-num{font-size:2.3rem}.live .wy-copy p{font-size:.82rem}.live .wy-copy li{padding:5px 10px;font-size:.7rem}}
+@keyframes wyRun{to{transform:translateX(-50%)}}
+@keyframes wyOrb{0%{transform:translate(var(--rx),0) scale(1);z-index:3}12.5%{transform:translate(calc(var(--rx)*.71),calc(var(--ry)*.71)) scale(1.18);z-index:3}25%{transform:translate(0,var(--ry)) scale(1.25);z-index:3}37.5%{transform:translate(calc(var(--rx)*-.71),calc(var(--ry)*.71)) scale(1.18);z-index:3}50%{transform:translate(calc(var(--rx)*-1),0) scale(1);z-index:1}62.5%{transform:translate(calc(var(--rx)*-.71),calc(var(--ry)*-.71)) scale(.8);z-index:1}75%{transform:translate(0,calc(var(--ry)*-1)) scale(.7);z-index:1}87.5%{transform:translate(calc(var(--rx)*.71),calc(var(--ry)*-.71)) scale(.8);z-index:1}100%{transform:translate(var(--rx),0) scale(1);z-index:3}}
 
 /* ===== Meet the Sippers: auto-changing showcase ===== */
 .models{position:relative;overflow:hidden;isolation:isolate;padding:clamp(56px,8vw,110px) 0;background:radial-gradient(60% 55% at 85% 12%,rgba(182,227,74,.5),transparent 70%),radial-gradient(55% 50% at 8% 92%,rgba(255,122,47,.26),transparent 70%),linear-gradient(#fbfef7,#edf8f1)}
@@ -369,24 +422,6 @@ main,footer{position:relative;background:var(--paper)}
 /* ===== Glass header ===== */
 .nav,.nav.solid{background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.22) 55%,rgba(255,255,255,.38));-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.35),0 0 0 1px rgba(14,42,34,.07),0 12px 32px rgba(14,42,34,.14)}
 
-/* ===== Why NVITA: faster, bigger bottles ===== */
-.why{height:220vh;height:220svh}
-.pn{container-type:size;transition:flex-grow .45s var(--ease),flex-basis .45s var(--ease),border-radius .45s var(--ease)}
-.pn .big{transition:opacity .25s,translate .45s var(--ease)}
-.pn .pb{transition:opacity .2s,right .45s var(--ease),bottom .45s var(--ease),rotate .45s var(--ease),scale .45s var(--ease)}
-.pn .pt{transition:opacity .2s,translate .4s var(--ease)}
-.pn.on .big,.pn.on .pt,.pn.on .pb{transition-delay:.06s}
-.pn .pb img{height:72cqh}
-.pn.on .pb{bottom:5%}
-@media(max-width:860px){
-.pn .pb{top:14px;bottom:auto;right:6%;translate:0;scale:1}
-.pn.on .pb{right:14%;bottom:auto;rotate:7deg}
-.pn .pb img{height:max(130px,calc(100cqh - 172px))}
-.pn .big{font-size:3.4rem}}
-@media(max-width:860px) and (max-height:700px) and (orientation:portrait){
-.pt p{display:none}.pt h3{font-size:1.1rem}
-.pn .pb img{height:max(100px,calc(100cqh - 126px))}}
-
 /* ===== Mobile pass ===== */
 @media(max-width:600px){
 .logo{padding:7px 13px}.logo img{height:24px}
@@ -410,17 +445,16 @@ main,footer{position:relative;background:var(--paper)}
 .sh{display:none}.stg{left:76%;top:50%;--sx:60vw}.sb img{height:66svh}.sw{top:50%}
 .cps{left:16px;right:auto;width:52%;top:48%;bottom:auto;translate:0 -50%}
 .cp{padding:14px 18px}.cp h3{font-size:1.4rem;margin:6px 0}.cp p{font-size:.85rem}.note{display:none}
-.why{height:auto}.wpin{position:static;height:auto;padding:80px 0 30px}.wpin>.wrap{height:auto}
-.wpin .ax{flex-direction:row;height:320px;min-height:0;flex:none}
-.pn{flex:1;border-radius:22px}.pn.on{flex:5}.vt{display:none}
-.pn .pb{display:none}.pt{left:10px;right:10px;bottom:10px;width:auto;padding:14px}
+.pn{grid-template-columns:1fr auto;min-height:0}
+.pb img{height:clamp(80px,18vh,110px)}
+.big{font-size:1.5rem}.pnin p{display:none}
 .mgrid{grid-template-columns:1fr 1fr}.mtext{order:0}.mshow{max-width:340px}.mcard{aspect-ratio:6/5}.mbar{margin-top:12px}.mword{font-size:3.6rem}.mbadge{display:none}}
 </style>
 </head>
 <body>
 <div id="ld2" aria-hidden="true"></div>
 <div id="ld" aria-hidden="true"><div class="lw">
-<span class="logo"><img src="assets/Nvita.png" alt=""></span>
+<span class="logo"><img src="assets/Nvita.webp" alt=""></span>
 <svg class="ldb" viewBox="0 0 120 260"><defs><path id="bp" d="M48 22H72V44C72 56 96 62 96 90V226C96 240 88 248 76 248H44C32 248 24 240 24 226V90C24 62 48 56 48 44Z"/><clipPath id="bc"><use href="#bp"/></clipPath><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6e34a"/><stop offset="1" stop-color="#1e9e76"/></linearGradient></defs>
 <use href="#bp" fill="#fff" fill-opacity=".6"/>
 <g clip-path="url(#bc)"><g id="lq" style="transform:translateY(262px)"><path class="wv" d="M0 10Q15 0 30 10T60 10T90 10T120 10T150 10T180 10T210 10T240 10V330H0Z" fill="url(#bg)"/></g></g>
@@ -432,7 +466,7 @@ main,footer{position:relative;background:var(--paper)}
 <div class="cur" aria-hidden="true"><div class="bl"></div></div>
 
 <nav class="nav" id="nav">
-<a href="#home" class="logo" aria-label="NVITA home"><img src="assets/Nvita.png" alt="NVITA"></a>
+<a href="#home" class="logo" aria-label="NVITA home"><img src="assets/Nvita.webp" alt="NVITA"></a>
 <div class="nl"><a href="#products">Flavors</a><a href="#why">Why NVITA</a><a href="#models">Meet the Sippers</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#reviews">Feedback</a><a href="#contact">Contact</a></div>
 <a href="#partner" class="ncta desk mag">Become a Distributor</a>
 <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -461,9 +495,9 @@ main,footer{position:relative;background:var(--paper)}
 <div class="disc"></div><div class="ring"></div><div class="floor"></div>
 <div class="stk">0%<small>REFINED<br>SUGAR</small></div>
 <div class="chp">Serve cold</div>
-<div class="hb hb1"><div class="hbe" style="--i:1"><div class="hf" style="--i:1"><span class="lit"><img src="assets/Green-Aam-Panha-Bottle.png" alt="Aam Panna bottle"></span></div></div></div>
-<div class="hb hb2"><div class="hbe" style="--i:0"><div class="hf" style="--i:0"><span class="lit"><img src="assets/Yellow-Lemon-Bottle.png" alt="Lemon Mint Cooler bottle"></span></div></div></div>
-<div class="hb hb3"><div class="hbe" style="--i:2"><div class="hf" style="--i:2"><span class="lit"><img src="assets/Orange-MuskMellon-Bottle.png" alt="Muskmelon bottle"></span></div></div></div>
+<div class="hb hb1"><div class="hbe" style="--i:1"><div class="hf" style="--i:1"><span class="lit"><img src="assets/Green-Aam-Panha-Bottle.webp" alt="Aam Panna bottle"></span></div></div></div>
+<div class="hb hb2"><div class="hbe" style="--i:0"><div class="hf" style="--i:0"><span class="lit"><img src="assets/Yellow-Lemon-Bottle.webp" alt="Lemon Mint Cooler bottle"></span></div></div></div>
+<div class="hb hb3"><div class="hbe" style="--i:2"><div class="hf" style="--i:2"><span class="lit"><img src="assets/Orange-MuskMellon-Bottle.webp" alt="Muskmelon bottle"></span></div></div></div>
 </div>
 </div>
 </section>
@@ -474,9 +508,9 @@ main,footer{position:relative;background:var(--paper)}
 
 <section class="scene" id="products">
 <div class="pin">
-<div class="ph it" data-i="0" style="background-image:url('assets/AamPanha-Bg.png')"></div>
-<div class="ph it" data-i="1" style="background-image:url('assets/lemon-bg.jpg')"></div>
-<div class="ph it" data-i="2" style="background-image:url('assets/MuskMellon-Bg.png')"></div>
+<div class="ph it" data-i="0" style="background-image:url('assets/AamPanha-Bg.webp')"></div>
+<div class="ph it" data-i="1" style="background-image:url('assets/lemon-bg.webp')"></div>
+<div class="ph it" data-i="2" style="background-image:url('assets/MuskMellon-Bg.webp')"></div>
 <div class="wash"></div>
 <div class="bubbles" data-b="12"></div>
 <div class="sh"><h2>Find your flavor</h2></div>
@@ -484,9 +518,9 @@ main,footer{position:relative;background:var(--paper)}
 <div class="sw it" data-i="1" aria-hidden="true">LEMON MINT</div>
 <div class="sw it" data-i="2" aria-hidden="true">MUSKMELON</div>
 <div class="stg">
-<div class="sb it" data-i="0"><span class="lit"><img src="assets/Green-Aam-Panha-Bottle.png" alt="Aam Panna bottle"></span></div>
-<div class="sb it" data-i="1"><span class="lit"><img src="assets/Yellow-Lemon-Bottle.png" alt="Lemon Mint Cooler bottle"></span></div>
-<div class="sb it" data-i="2"><span class="lit"><img src="assets/Orange-MuskMellon-Bottle.png" alt="Muskmelon bottle"></span></div>
+<div class="sb it" data-i="0"><span class="lit"><img src="assets/Green-Aam-Panha-Bottle.webp" alt="Aam Panna bottle"></span></div>
+<div class="sb it" data-i="1"><span class="lit"><img src="assets/Yellow-Lemon-Bottle.webp" alt="Lemon Mint Cooler bottle"></span></div>
+<div class="sb it" data-i="2"><span class="lit"><img src="assets/Orange-MuskMellon-Bottle.webp" alt="Muskmelon bottle"></span></div>
 </div>
 <div class="cps">
 <div class="cp it" data-i="0"><span class="badge">Bestseller</span><span class="tag">RAW MANGO</span><h3>Aam Panna</h3><p>The classic raw-mango cooler, reinvented: tangy, spiced, endlessly refreshing.</p><div class="note">Tangy raw mango, slow-cooked the traditional way.</div></div>
@@ -498,15 +532,33 @@ main,footer{position:relative;background:var(--paper)}
 </section>
 
 <section class="why" id="why">
-<div class="wpin">
-<div class="wrap">
-<div class="sech reveal"><h2>Why NVITA</h2><p>Every bottle is built on a simple promise: pure refreshment without compromise.</p></div>
-<div class="ax">
-<article class="pn on" tabindex="0"><div class="bubbles" data-b="8"></div><div class="big">100%</div><div class="pb"><span class="lit"><img src="assets/Green-Aam-Panha-Bottle.png" alt=""></span></div><div class="vt">Real fruit</div><div class="pt"><h3>Real fruit experience</h3><p>Crafted to deliver authentic, vibrant taste in every sip.</p><span>100% real pulp</span></div></article>
-<article class="pn" tabindex="0"><div class="bubbles" data-b="8"></div><div class="big">0g</div><div class="pb"><span class="lit"><img src="assets/Orange-MuskMellon-Bottle.png" alt=""></span></div><div class="vt">No refined sugar</div><div class="pt"><h3>No refined sugar</h3><p>Not too sweet, not too heavy. Just right, naturally.</p><span>0g refined sugar</span></div></article>
-<article class="pn" tabindex="0"><div class="bubbles" data-b="8"></div><div class="big">Hydrate</div><div class="pb"><span class="lit"><img src="assets/Yellow-Lemon-Bottle.png" alt=""></span></div><div class="vt">Functional</div><div class="pt"><h3>Functional benefits</h3><p>Hydration and daily refreshment in one bottle.</p><span>Electrolyte boost</span></div></article>
-<article class="pn" tabindex="0"><div class="bubbles" data-b="8"></div><div class="big">Go!</div><div class="pb"><span class="lit"><img src="assets/Green-Aam-Panha-Bottle.png" alt=""></span></div><div class="vt">Everyday fit</div><div class="pt"><h3>Everyday lifestyle fit</h3><p>Made for your fast, active, on-the-go life.</p><span>Grab and go</span></div></article>
-</div></div></div>
+<div class="wy-stage">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="wf-lemon" viewBox="-50 -50 100 100"><circle r="48" fill="#f5b800"/><circle r="41" fill="#fff8c9"/><circle r="36" fill="#ffdc33"/><path d="M-36 0H36M0-36V36M-25-25L25 25M25-25L-25 25" stroke="#fff8c9" stroke-width="4"/></symbol>
+<symbol id="wf-melon" viewBox="-50 -50 100 100"><path d="M-48-14A48 48 0 0 0 48-14Z" fill="#69ad4c"/><path d="M-40-14A40 40 0 0 0 40-14Z" fill="#ff9a4d"/><path d="M-18-3l3 7M0 2v8M18-3l-3 7" stroke="#fff0c9" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="wf-mango" viewBox="-50 -50 100 100"><path d="M-8-36C30-48 52-5 30 28C8 56-44 46-42 8C-41-16-30-32-8-36Z" fill="#a9cf35"/><path d="M-6-36Q8-58 34-44Q14-26-6-36Z" fill="#1f7a45"/></symbol>
+<symbol id="wf-leaf" viewBox="-50 -50 100 100"><path d="M-44 0Q0-42 44 0Q0 42-44 0Z" fill="#2f9e55"/><path d="M-40 0H36" stroke="#bfe8a0" stroke-width="3"/></symbol>
+<symbol id="wf-ice" viewBox="-50 -50 100 100"><rect x="-34" y="-34" width="68" height="68" rx="14" fill="#e8fbff" fill-opacity=".85" stroke="#fff" stroke-width="5"/><path d="M-20 6V-18H4" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></symbol>
+</svg>
+<div class="wy-head"><h2>Why NVITA</h2><p>Every bottle is built on a simple promise: pure refreshment without compromise.</p></div>
+<article class="wy-sc wy1" style="--dc:#3f9e45">
+<div class="wy-art"><i class="wy-rays" aria-hidden="true"></i><div class="wy-rib" aria-hidden="true"><div>Real fruit pulp ✦ Real fruit pulp ✦ Real fruit pulp ✦ Real fruit pulp ✦ Real fruit pulp ✦ Real fruit pulp ✦ Real fruit pulp ✦ Real fruit pulp ✦ Real fruit pulp ✦ Real fruit pulp ✦ Real fruit pulp ✦ Real fruit pulp ✦ </div></div><span class="wy-o" style="--n:0" aria-hidden="true"><svg><use href="#wf-mango"/></svg></span><span class="wy-o" style="--n:1" aria-hidden="true"><svg><use href="#wf-leaf"/></svg></span><span class="wy-o" style="--n:2" aria-hidden="true"><svg><use href="#wf-mango"/></svg></span><span class="wy-o" style="--n:3" aria-hidden="true"><svg><use href="#wf-leaf"/></svg></span><span class="wy-o" style="--n:4" aria-hidden="true"><svg><use href="#wf-mango"/></svg></span><span class="wy-o" style="--n:5" aria-hidden="true"><svg><use href="#wf-leaf"/></svg></span><svg class="wy-badge" viewBox="0 0 100 100" aria-hidden="true"><path id="wb1" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0" fill="none"/><text><textPath href="#wb1" textLength="228">Real fruit pulp ✦ NVITA ✦</textPath></text><text class="st" x="50" y="60">✦</text></svg><b class="wy-word" aria-hidden="true">REAL</b><div class="wy-juice" aria-hidden="true"><i></i><i></i></div><div class="wy-b"><span class="lit"><img src="assets/Green-Aam-Panha-Bottle.webp" alt="Aam Panna bottle"></span></div></div>
+<div class="wy-copy"><div class="wy-num">100%</div><h3>Real fruit experience</h3><p>Crafted to deliver authentic, vibrant taste in every sip.</p><ul><li style="--j:0">100% real pulp</li><li style="--j:1">Aam Panna</li><li style="--j:2">Vibrant taste</li></ul></div>
+</article>
+<article class="wy-sc wy2" style="--dc:#ff6a1f">
+<div class="wy-art"><i class="wy-rays" aria-hidden="true"></i><div class="wy-rib" aria-hidden="true"><div>No refined sugar ✦ No refined sugar ✦ No refined sugar ✦ No refined sugar ✦ No refined sugar ✦ No refined sugar ✦ No refined sugar ✦ No refined sugar ✦ No refined sugar ✦ No refined sugar ✦ No refined sugar ✦ No refined sugar ✦ </div></div><span class="wy-o" style="--n:0" aria-hidden="true"><svg><use href="#wf-melon"/></svg></span><span class="wy-o" style="--n:1" aria-hidden="true"><svg><use href="#wf-leaf"/></svg></span><span class="wy-o" style="--n:2" aria-hidden="true"><svg><use href="#wf-melon"/></svg></span><span class="wy-o" style="--n:3" aria-hidden="true"><svg><use href="#wf-melon"/></svg></span><span class="wy-o" style="--n:4" aria-hidden="true"><svg><use href="#wf-leaf"/></svg></span><span class="wy-o" style="--n:5" aria-hidden="true"><svg><use href="#wf-melon"/></svg></span><svg class="wy-badge" viewBox="0 0 100 100" aria-hidden="true"><path id="wb2" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0" fill="none"/><text><textPath href="#wb2" textLength="228">No refined sugar ✦ NVITA ✦</textPath></text><text class="st" x="50" y="60">✦</text></svg><b class="wy-word" aria-hidden="true">ZERO</b><i class="wy-cube" style="--x:-130px;--y:-110px"></i><i class="wy-cube" style="--x:110px;--y:-140px"></i><i class="wy-cube" style="--x:-150px;--y:20px"></i><i class="wy-cube" style="--x:140px;--y:-20px"></i><i class="wy-cube" style="--x:-100px;--y:120px"></i><i class="wy-cube" style="--x:120px;--y:110px"></i><i class="wy-cube" style="--x:10px;--y:-170px"></i><i class="wy-cube" style="--x:-60px;--y:-60px"></i><i class="wy-cube" style="--x:70px;--y:60px"></i><div class="wy-b"><span class="lit"><img src="assets/Orange-MuskMellon-Bottle.webp" alt="Muskmelon bottle"></span></div></div>
+<div class="wy-copy"><div class="wy-num">0g</div><h3>No refined sugar</h3><p>Not too sweet, not too heavy. Just right, naturally.</p><ul><li style="--j:0">0g refined sugar</li><li style="--j:1">Muskmelon</li><li style="--j:2">Light and easy</li></ul></div>
+</article>
+<article class="wy-sc wy3" style="--dc:#fff">
+<div class="wy-art"><i class="wy-rays" aria-hidden="true"></i><div class="wy-rib" aria-hidden="true"><div>Stay hydrated ✦ Stay hydrated ✦ Stay hydrated ✦ Stay hydrated ✦ Stay hydrated ✦ Stay hydrated ✦ Stay hydrated ✦ Stay hydrated ✦ Stay hydrated ✦ Stay hydrated ✦ Stay hydrated ✦ Stay hydrated ✦ </div></div><span class="wy-o" style="--n:0" aria-hidden="true"><svg><use href="#wf-lemon"/></svg></span><span class="wy-o" style="--n:1" aria-hidden="true"><svg><use href="#wf-ice"/></svg></span><span class="wy-o" style="--n:2" aria-hidden="true"><svg><use href="#wf-leaf"/></svg></span><span class="wy-o" style="--n:3" aria-hidden="true"><svg><use href="#wf-lemon"/></svg></span><span class="wy-o" style="--n:4" aria-hidden="true"><svg><use href="#wf-ice"/></svg></span><span class="wy-o" style="--n:5" aria-hidden="true"><svg><use href="#wf-leaf"/></svg></span><svg class="wy-badge" viewBox="0 0 100 100" aria-hidden="true"><path id="wb3" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0" fill="none"/><text><textPath href="#wb3" textLength="228">Stay hydrated ✦ NVITA ✦</textPath></text><text class="st" x="50" y="60">✦</text></svg><b class="wy-word" aria-hidden="true">HYDRATE</b><i class="wy-rip" style="--dl:-0s"></i><i class="wy-rip" style="--dl:-1.2s"></i><i class="wy-rip" style="--dl:-2.4s"></i><div class="wy-b"><span class="lit"><img src="assets/Yellow-Lemon-Bottle.webp" alt="Lemon Mint Cooler bottle"></span></div></div>
+<div class="wy-copy"><div class="wy-num">Hydrate</div><h3>Functional benefits</h3><p>Hydration and daily refreshment in one bottle.</p><ul><li style="--j:0">Electrolyte boost</li><li style="--j:1">Lemon Mint</li><li style="--j:2">Daily refresh</li></ul></div>
+</article>
+<article class="wy-sc wy4" style="--dc:#b6e34a">
+<div class="wy-art"><b class="wy-word" aria-hidden="true">GO GO</b><div class="wy-b" style="--d:-1"><span class="lit"><img src="assets/Green-Aam-Panha-Bottle.webp" alt="Aam Panna bottle"></span></div><div class="wy-b" style="--d:0"><span class="lit"><img src="assets/Yellow-Lemon-Bottle.webp" alt="Lemon Mint Cooler bottle"></span></div><div class="wy-b" style="--d:1"><span class="lit"><img src="assets/Orange-MuskMellon-Bottle.webp" alt="Muskmelon bottle"></span></div></div>
+<div class="wy-copy"><div class="wy-num">Go!</div><h3>Everyday lifestyle fit</h3><p>Made for your fast, active, on-the-go life.</p><ul><li style="--j:0">Grab and go</li></ul></div>
+</article>
+<div class="wy-tabs"><button type="button">Real fruit</button><button type="button">No sugar</button><button type="button">Hydrate</button><button type="button">On the go</button></div>
+</div>
 </section>
 
 <!-- ===== Meet the Sippers: auto-changing showcase ===== -->
@@ -526,8 +578,8 @@ main,footer{position:relative;background:var(--paper)}
 <div class="reveal" style="--i:1">
 <div class="mshow" id="mshow" role="group" aria-roledescription="carousel" aria-label="NVITA drinkers">
 <div class="mcard">
-<figure class="mfr m0 on"><b class="mword" aria-hidden="true">SIP.</b><div class="mbadge mb1">Straight from the bottle</div><img src="assets/Model-Drinking-Bottle-Drinking.png" width="1344" height="896" loading="lazy" decoding="async" alt="Three people enjoying NVITA Aam Panna, Lemon Mint Cooler and Muskmelon straight from the bottle"></figure>
-<figure class="mfr m1"><b class="mword" aria-hidden="true">SMILE.</b><img src="assets/Model-Drinking-Bottle-Showing.png" width="1344" height="896" loading="lazy" decoding="async" alt="Three people holding up NVITA Aam Panna, Lemon Mint Cooler and Muskmelon bottles, smiling"></figure>
+<figure class="mfr m0 on"><b class="mword" aria-hidden="true">SIP.</b><div class="mbadge mb1">Straight from the bottle</div><img src="assets/Model-Drinking-Bottle-Drinking.webp" width="1344" height="896" loading="lazy" decoding="async" alt="Three people enjoying NVITA Aam Panna, Lemon Mint Cooler and Muskmelon straight from the bottle"></figure>
+<figure class="mfr m1"><b class="mword" aria-hidden="true">SMILE.</b><img src="assets/Model-Drinking-Bottle-Showing.webp" width="1344" height="896" loading="lazy" decoding="async" alt="Three people holding up NVITA Aam Panna, Lemon Mint Cooler and Muskmelon bottles, smiling"></figure>
 <div class="mbadge mb2">0% refined sugar</div>
 </div>
 <div class="mbar"><button type="button" class="mdot on" aria-label="Show photo 1"><i></i></button><button type="button" class="mdot" aria-label="Show photo 2"><i></i></button><button type="button" class="mplay" aria-label="Pause slideshow"></button></div>
@@ -542,7 +594,7 @@ main,footer{position:relative;background:var(--paper)}
 <p>NVITA started in 2024 as an idea, and in 2027 it reaches your glass. We craft non-alcoholic beverages that blend exceptional taste with uncompromising quality, enriching everyday moments one sip at a time.</p>
 <p>Our mission is to inspire a healthier, more refreshing lifestyle through thoughtfully selected ingredients and a steadfast commitment to sustainability. Quality isn't a standard we follow. It's a promise we uphold with every bottle we deliver.</p></div>
 <div class="reveal" style="--i:1"><div class="av" data-scrub>
-<span class="lit v1"><img src="assets/Green-Aam-Panha-Bottle.png" alt="Aam Panna bottle"></span><span class="lit v2"><img src="assets/Yellow-Lemon-Bottle.png" alt="Lemon Mint Cooler bottle"></span><span class="lit v3"><img src="assets/Orange-MuskMellon-Bottle.png" alt="Muskmelon bottle"></span>
+<span class="lit v1"><img src="assets/Green-Aam-Panha-Bottle.webp" alt="Aam Panna bottle"></span><span class="lit v2"><img src="assets/Yellow-Lemon-Bottle.webp" alt="Lemon Mint Cooler bottle"></span><span class="lit v3"><img src="assets/Orange-MuskMellon-Bottle.webp" alt="Muskmelon bottle"></span>
 </div></div>
 <div class="stats">
 <div class="stat reveal"><div class="num" data-f="1990" data-t="2027">2027</div><div class="lbl">Our launch year</div></div>
@@ -555,12 +607,12 @@ main,footer{position:relative;background:var(--paper)}
 <div class="wrap">
 <div class="sech reveal"><h2>Gallery</h2><p>A splash of the NVITA world. Tap any picture to see it up close.</p></div>
 <div class="gal reveal">
-<figure class="gt g2" tabindex="0"><img src="assets/AamPanha-Bg.png" alt="Aam Panna scene" loading="lazy"><span>Raw mango season</span></figure>
-<figure class="gt fit" tabindex="0" style="--c:#fff0a8"><img src="assets/Yellow-Lemon-Bottle.png" alt="Lemon Mint Cooler bottle" loading="lazy"><span>Lemon Mint</span></figure>
-<figure class="gt fit" tabindex="0" style="--c:#ffd9c0"><img src="assets/Orange-MuskMellon-Bottle.png" alt="Muskmelon bottle" loading="lazy"><span>Muskmelon</span></figure>
-<figure class="gt gw" tabindex="0"><img src="assets/lemon-bg.jpg" alt="Lemon and mint scene" loading="lazy"><span>Citrus and mint</span></figure>
-<figure class="gt gw" tabindex="0"><img src="assets/MuskMellon-Bg.png" alt="Muskmelon scene" loading="lazy"><span>Melon days</span></figure>
-<figure class="gt fit gw" tabindex="0" style="--c:#cdefe0"><img src="assets/Green-Aam-Panha-Bottle.png" alt="Aam Panna bottle" loading="lazy"><span>Aam Panna</span></figure>
+<figure class="gt g2" tabindex="0"><img src="assets/AamPanha-Bg.webp" alt="Aam Panna scene" loading="lazy"><span>Raw mango season</span></figure>
+<figure class="gt fit" tabindex="0" style="--c:#fff0a8"><img src="assets/Yellow-Lemon-Bottle.webp" alt="Lemon Mint Cooler bottle" loading="lazy"><span>Lemon Mint</span></figure>
+<figure class="gt fit" tabindex="0" style="--c:#ffd9c0"><img src="assets/Orange-MuskMellon-Bottle.webp" alt="Muskmelon bottle" loading="lazy"><span>Muskmelon</span></figure>
+<figure class="gt gw" tabindex="0"><img src="assets/lemon-bg.webp" alt="Lemon and mint scene" loading="lazy"><span>Citrus and mint</span></figure>
+<figure class="gt gw" tabindex="0"><img src="assets/MuskMellon-Bg.webp" alt="Muskmelon scene" loading="lazy"><span>Melon days</span></figure>
+<figure class="gt fit gw" tabindex="0" style="--c:#cdefe0"><img src="assets/Green-Aam-Panha-Bottle.webp" alt="Aam Panna bottle" loading="lazy"><span>Aam Panna</span></figure>
 </div></div>
 </section>
 
@@ -602,7 +654,7 @@ main,footer{position:relative;background:var(--paper)}
 <div class="wrap">
 <div class="fw" data-scrub>Sip better. <b>Live fresher.</b></div>
 <div class="ft">
-<div class="fl"><span class="logo"><img src="assets/Nvita.png" alt="NVITA"></span><p>Craft Indian summer coolers with no refined sugar.</p></div>
+<div class="fl"><span class="logo"><img src="assets/Nvita.webp" alt="NVITA"></span><p>Craft Indian summer coolers with no refined sugar.</p></div>
 <div class="flk">
 <div class="fc"><h4>Explore</h4><a href="#products">Flavors</a><a href="#about">About us</a><a href="#gallery">Gallery</a><a href="#reviews">Feedback</a></div>
 <div class="fc"><h4>Connect</h4><a href="#partner">Distributors</a><a href="#contact">Contact</a><a href="https://wa.me/917058030903" target="_blank" rel="noopener">WhatsApp</a></div>
@@ -651,7 +703,7 @@ const el=e.target,f=+el.dataset.f,t=+el.dataset.t,u=el.dataset.u||'',s=performan
 const st=n=>{const p=cl((n-s)/1500,0,1);el.textContent=Math.round(f+(t-f)*(1-Math.pow(1-p,4)))+u;if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)}),{threshold:.7});
 $$('[data-t]').forEach(e=>co.observe(e));
 const po=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)));
-$$('.hero,.pin,.partner,.ax,.fbk,.mshow').forEach(e=>po.observe(e));
+$$('.hero,.pin,.partner,.why,.fbk,.mshow').forEach(e=>po.observe(e));
 
 /* section bubbles */
 if(!rm)$$('[data-b]').forEach(bx=>{const n=Math.ceil(bx.dataset.b*(small?.45:1));
@@ -668,13 +720,6 @@ l.appendChild(f)});
 function light(x,y){for(const l of lits){const r=l.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!r.width)continue;
 l.style.setProperty('--lx',cl((x-r.left)/r.width*100,-10,110)+'%');l.style.setProperty('--ly',cl((y-r.top)/r.height*100,-10,110)+'%')}}
 
-/* Why NVITA panels: scrolling opens each one in turn */
-const pns=$$('.pn'),why=$('#why'),wpin=$('.wpin');let cur=0,si=0;
-const pick=i=>{if(i===cur)return;cur=i;pns.forEach((p,n)=>p.classList.toggle('on',n===i))};
-pns.forEach((p,i)=>{p.onclick=()=>why.offsetHeight-wpin.offsetHeight<=10?pick(i):scrollTo({top:scrollY+why.getBoundingClientRect().top+(i+.5)/pns.length*(why.offsetHeight-wpin.offsetHeight),behavior:rm?'auto':'smooth'});
-p.onkeydown=e=>{if(e.key==='Enter')p.onclick()};
-/* desktop: open the panel under the cursor */
-p.addEventListener('pointermove',e=>{if(fine&&e.pointerType==='mouse')pick(i)},{passive:true})});
 
 /* Meet the Sippers: auto crossover, tap or swipe to change */
 const ms=$('#mshow'),mfr=$$('.mfr',ms),mdot=$$('.mdot',ms),mplay=$('.mplay',ms);let mi=0,mx0=null;
@@ -703,9 +748,6 @@ let ly=scrollY,busy=false;const prog=$('.prog');
 function update(){busy=false;const y=scrollY,vh=innerHeight;
 hero.style.setProperty('--hp',cl(y/(hero.offsetHeight*.9),0,1));
 const r=sc.getBoundingClientRect(),raw=cl(-r.top/Math.max(1,r.height-pin.offsetHeight),0,1)*2,i=Math.floor(raw),u=cl((raw-i-.1)/.8,0,1),f=Math.min(2,i+u*u*(3-2*u));
-const w=why.getBoundingClientRect();
-const wr=why.offsetHeight-wpin.offsetHeight;if(wr>10){const k=Math.floor(cl(-w.top/wr,0,.999)*pns.length);if(k!==si)pick(si=k)}
-document.body.classList.toggle('inwhy',w.top<vh*.3&&w.bottom>vh*.7);
 for(const el of its){const d=el.dataset.i-f;el.style.setProperty('--d',d);el.style.setProperty('--a',Math.min(1,Math.abs(d)))}
 tabs.forEach((t,n)=>t.classList.toggle('on',n===Math.round(f)));
 for(const s of scr){const b=s.getBoundingClientRect();s.style.setProperty('--pc',cl((b.top+b.height/2-vh/2)/(vh/2+b.height/2),-1,1))}
@@ -760,6 +802,42 @@ const text=[f.dataset.form,...$$('input',f).map(i=>i.placeholder+': '+i.value)].
 window.open('https://wa.me/917058030903?text='+encodeURIComponent(text),'_blank','noopener');
 $('.toast',f).classList.add('show');f.reset()});
 })();
+
+/* Why NVITA scroll story */
+(()=>{const w=document.getElementById('why');if(!w||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const sc=[...w.querySelectorAll('.wy-sc')],tb=[...w.querySelectorAll('.wy-tabs button')],st=w.querySelector('.wy-stage'),U=3.35;
+w.classList.add('live');
+const c=v=>Math.min(1,Math.max(0,v)),sm=v=>v*v*(3-2*v);let q=0;
+let cur=-1;
+const splash=(s,x=0)=>{const a=s.querySelector('.wy-art'),n=innerWidth<600?14:24;for(let i=0;i<n;i++){const d=document.createElement('i'),g=i/n*6.283,m=Math.min(innerWidth*.42,110+Math.random()*130);d.className='wy-drop';a.appendChild(d);
+d.animate([{transform:`rotate(${g}rad)`,opacity:1},{transform:`translate(${Math.cos(g)*m}px,${Math.sin(g)*m+x}px) rotate(${g+2}rad) scale(.3)`,opacity:0}],{duration:800+Math.random()*500,easing:'cubic-bezier(.15,.7,.3,1)'}).onfinish=()=>d.remove()}};
+sc.forEach((s,i)=>{s.querySelector('.wy-art').addEventListener('click',()=>splash(s,60));
+if(i){const e=s.querySelector('.wy-num');e.innerHTML=[...e.textContent].map((l,j)=>`<span style="--c:${j}">${l}</span>`).join('')}});
+const num=sc[0].querySelector('.wy-num');num.textContent='0%';
+const on=a=>{if(a===cur)return;cur=a;const s=sc[a],first=!s.classList.contains('seen');s.classList.add('seen');splash(s,40);
+if(!a&&first){const z=performance.now(),go=n=>{const p=c((n-z)/1300);num.textContent=Math.round(100*(1-(1-p)**3))+'%';if(p<1)requestAnimationFrame(go)};requestAnimationFrame(go)}};
+st.addEventListener('pointermove',e=>{st.style.setProperty('--px',(e.clientX/innerWidth-.5).toFixed(2));st.style.setProperty('--py',(e.clientY/innerHeight-.5).toFixed(2))},{passive:true});
+const cp=sc.map(s=>s.querySelector('.wy-copy')),eq=()=>{cp.forEach(e=>e.style.minHeight='');const h=Math.max(...cp.map(e=>e.offsetHeight));cp.forEach(e=>e.style.minHeight=h+'px')};
+eq();addEventListener('resize',eq);if(document.fonts)document.fonts.ready.then(eq);
+const bg=sc.map((s,i)=>{const b=document.createElement('i');b.className='wy-bg wy'+(i+1);st.insertBefore(b,sc[0]);return b});
+[1,2].forEach(i=>sc[i].querySelector('.wy-art').insertAdjacentHTML('beforeend','<i class="wy-ring" aria-hidden="true"></i>'));
+let pos=null,last=0;
+function run(now){q=0;const r=w.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){pos=null;return}
+const goal=-r.top/(r.height-st.offsetHeight)*U,dt=Math.min(50,now-last||16);last=now;
+pos=pos===null?goal:pos+(goal-pos)*(1-Math.exp(-dt/120));
+if(Math.abs(goal-pos)<.001)pos=goal;else req();
+const t=pos;
+sc.forEach((s,i)=>{const k=c(t-i+.6),e=i?sm(c((t-i+.6)/.7)):1,x=i<3?sm(c((t-i-.4)/.7)):0,show=e>0&&!(i<3&&t>i+1.12);
+const ct=(i===1||i===2)&&e<1?((1-e)*100).toFixed(2)+'%':'-15%',cb=i<2&&x>0?(x*100).toFixed(2)+'%':'-15%';
+s.style.setProperty('--ct',ct);s.style.setProperty('--cb',cb);s.style.setProperty('--bo',i===2&&x>0?0:1);bg[i].style.opacity=e.toFixed(3);
+const v={'--co':x>0?c(1-2*x):i?c(2*e-1):1,'--k':k,'--s':i===3?sm(c((e-.4)/.6)):sm(c(k/.65)),'--e':e,'--x':x};for(const n in v)s.style.setProperty(n,v[n].toFixed(4));
+s.style.visibility=show?'visible':'hidden';s.classList.toggle('idle',!show);
+tb[i].style.setProperty('--f',c(t-i+.5).toFixed(3))});
+w.classList.toggle('dark',t>2.75);if(r.top<innerHeight*.5)on(Math.min(3,Math.max(0,Math.floor(t+.25))))}
+const req=()=>{q=q||requestAnimationFrame(run)};
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+tb.forEach((b,i)=>b.onclick=()=>scrollTo({top:scrollY+w.getBoundingClientRect().top+(i&&i+.15)/U*(w.offsetHeight-st.offsetHeight)+1,behavior:'smooth'}));
+run()})();
 </script>
 </body>
 </html>
