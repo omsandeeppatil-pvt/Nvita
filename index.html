@@ -858,7 +858,7 @@ function measureWhy(){const r=w.getBoundingClientRect(),y0=scrollY;wTop=r.top+y0
 function tickWhy(now,last){const y=scrollY;
 wVisible=(y+innerHeight>wTop)&&(y<wTop+wH);
 if(!wVisible){pos=null;return false}
-const goal=cl((y-wTop)/Math.max(1,wH-stH),0,1)*U,dt=Math.min(50,now-last||16);
+const goal=c((y-wTop)/Math.max(1,wH-stH))*U,dt=Math.min(50,now-last||16);
 pos=pos===null?goal:pos+(goal-pos)*(1-Math.exp(-dt/120));
 if(Math.abs(goal-pos)<.001)pos=goal;
 const t=pos,needsMore=Math.abs(goal-pos)>.001;
