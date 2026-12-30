@@ -46,7 +46,7 @@ h1,h2,h3{font-family:var(--f);letter-spacing:-.02em}
 .lp small{font-size:1rem;opacity:.5}
 .lt{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink2)}
 
-.nav{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;z-index:50;width:min(1120px,calc(100% - 20px));height:62px;padding:0 8px;display:flex;align-items:center;justify-content:space-between;border-radius:99px;background:rgba(255,255,255,.65);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #fff;box-shadow:0 10px 30px rgba(14,42,34,.07);transform:translateX(-50%);transition:transform .6s var(--ease),opacity .4s}
+.nav{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;z-index:50;width:min(1120px,calc(100% - 20px));height:62px;padding:0 8px;display:flex;align-items:center;justify-content:space-between;border-radius:99px;background:rgba(255,255,255,.65);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #fff;box-shadow:0 10px 30px rgba(14,42,34,.07);will-change:transform;transform:translateX(-50%) translateZ(0);transition:transform .6s var(--ease),opacity .4s}
 .nav.solid{background:rgba(255,255,255,.9)}
 .nav.hide{transform:translate(-50%,-170%);opacity:0;pointer-events:none}
 .nl{display:flex;gap:26px}
@@ -111,7 +111,7 @@ h1{font-weight:800;font-size:clamp(2.7rem,7vw,6rem);line-height:.95;letter-spaci
 .ring{width:min(108%,720px);border:1.5px dashed rgba(14,42,34,.2);animation:spin 60s linear infinite}
 .ready .disc,.ready .ring{scale:1}
 @keyframes spin{to{rotate:360deg}}
-.hb{position:absolute;translate:-50% 0;transform-origin:50% 100%;transform:translate3d(calc(var(--mx,0)*var(--z)*1px),calc(var(--hp,0)*var(--ys)*-1px + var(--my,0)*var(--z)*1px),0) rotate(calc((var(--r0) + var(--hp,0)*var(--rs))*1deg))}
+.hb{position:absolute;translate:-50% 0;transform-origin:50% 100%;will-change:transform;transform:translate3d(calc(var(--mx,0)*var(--z)*1px),calc(var(--hp,0)*var(--ys)*-1px + var(--my,0)*var(--z)*1px),0) rotate(calc((var(--r0) + var(--hp,0)*var(--rs))*1deg))}
 .hb img{height:min(calc(var(--H)*var(--s)),calc(100cqw*var(--k)));width:auto;max-width:none;filter:drop-shadow(0 18px 20px rgba(14,42,34,.24))}
 .hb1{left:17%;bottom:10%;--s:.56;--k:.66;--r0:-8;--z:26;--ys:80;--rs:-20;z-index:2}
 .hb2{left:50%;bottom:4%;--s:.88;--k:1;--r0:2;--z:12;--ys:50;--rs:8;z-index:3}
@@ -149,13 +149,13 @@ h1{font-size:clamp(2.6rem,12.8vw,3.7rem)}
 .pin .bubbles{z-index:2}
 .sh{position:absolute;z-index:5;top:92px;left:max(var(--pad),calc((100vw - 1200px)/2 + var(--pad)))}
 .sh h2{font-size:clamp(1.9rem,3.6vw,3rem);color:#fff;text-shadow:0 2px 24px rgba(14,42,34,.3)}
-.sw{position:absolute;z-index:2;left:50%;top:46%;translate:-50% -50%;white-space:nowrap;pointer-events:none;font:800 clamp(4rem,15vw,14rem)/1 var(--f);color:rgba(255,255,255,.14);-webkit-text-stroke:2px rgba(255,255,255,.85);transform:translateX(calc(var(--d,0)*70vw));opacity:clamp(0,calc(1 - var(--a,0)*1.1),1)}
+.sw{position:absolute;z-index:2;left:50%;top:46%;translate:-50% -50%;white-space:nowrap;pointer-events:none;font:800 clamp(4rem,15vw,14rem)/1 var(--f);color:rgba(255,255,255,.14);-webkit-text-stroke:2px rgba(255,255,255,.85);will-change:transform;transform:translateX(calc(var(--d,0)*70vw));opacity:clamp(0,calc(1 - var(--a,0)*1.1),1)}
 .stg{position:absolute;z-index:3;left:62%;top:50%;--sx:46vw}
-.sb{position:absolute;left:0;top:0;translate:-50% -50%;transform:translate3d(calc(var(--d,0)*var(--sx)),calc(var(--a,0)*5vh),0) rotate(calc(var(--d,0)*22deg)) scale(calc(1 - var(--a,0)*.22));opacity:clamp(0,calc(1.35 - var(--a,0)*1.45),1)}
+.sb{position:absolute;left:0;top:0;translate:-50% -50%;will-change:transform;transform:translate3d(calc(var(--d,0)*var(--sx)),calc(var(--a,0)*5vh),0) rotate(calc(var(--d,0)*22deg)) scale(calc(1 - var(--a,0)*.22));opacity:clamp(0,calc(1.35 - var(--a,0)*1.45),1)}
 .sb .lit{animation:bob 8s ease-in-out infinite}
 .sb img{height:min(68svh,560px);width:auto;max-width:none;filter:drop-shadow(0 34px 36px rgba(14,42,34,.38))}
 .cps{position:absolute;z-index:5;left:max(var(--pad),calc((100vw - 1200px)/2 + var(--pad)));top:53%;translate:0 -50%;width:min(410px,36vw);display:grid}
-.cp{grid-area:1/1;padding:26px;border-radius:28px;background:rgba(255,255,255,.9);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transform:translateY(calc(var(--d,0)*40px));opacity:clamp(0,calc(1 - var(--a,0)*2.1),1);pointer-events:none}
+.cp{grid-area:1/1;padding:26px;border-radius:28px;background:rgba(255,255,255,.9);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);will-change:transform;transform:translateY(calc(var(--d,0)*40px));opacity:clamp(0,calc(1 - var(--a,0)*2.1),1);pointer-events:none}
 .badge{font-size:.68rem;font-weight:700;text-transform:uppercase;background:var(--ink);color:var(--lime);padding:6px 12px;border-radius:99px;margin-right:10px}
 .tag{font-size:.74rem;font-weight:700;color:var(--mango)}
 .cp h3{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.02;margin:12px 0 10px}
@@ -427,6 +427,7 @@ main,footer{position:relative;background:var(--paper)}
 
 /* ===== Mobile pass ===== */
 @media(max-width:600px){
+.nav,.nav.solid{backdrop-filter:blur(8px) saturate(150%);-webkit-backdrop-filter:blur(8px) saturate(150%)}
 .logo{padding:7px 13px}.logo img{height:24px}
 .wa{width:52px;height:52px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.wa svg{width:29px;height:29px}
 .tabs{left:12px;right:76px;translate:none;bottom:calc(17px + env(safe-area-inset-bottom,0px));gap:2px;padding:4px}
@@ -506,7 +507,7 @@ main,footer{position:relative;background:var(--paper)}
 </section>
 
 <div class="sw0" aria-hidden="true"><div class="strip"><div class="tr">
-<span>No refined sugar</span><span>Real fruit, real taste</span><span>Made for Indian summers</span><span>Cooling, natural, good</span>
+<span>No refined sugar</span><span>Real taste</span><span>Made for Indian summers</span><span>Cooling, natural, good</span>
 </div></div></div>
 
 <section class="scene" id="products">
@@ -545,8 +546,8 @@ main,footer{position:relative;background:var(--paper)}
 </svg>
 <div class="wy-head"><h2>Why NVITA</h2><p>Every bottle is built on a simple promise: pure refreshment without compromise.</p></div>
 <article class="wy-sc wy1" style="--dc:#3f9e45">
-<div class="wy-art"><i class="wy-rays" aria-hidden="true"></i><div class="wy-rib" aria-hidden="true"><div>Real fruit pulp ✦ Real fruit pulp ✦ Real fruit pulp ✦ Real fruit pulp ✦ Real fruit pulp ✦ Real fruit pulp ✦ Real fruit pulp ✦ Real fruit pulp ✦ Real fruit pulp ✦ Real fruit pulp ✦ Real fruit pulp ✦ Real fruit pulp ✦ </div></div><span class="wy-o" style="--n:0" aria-hidden="true"><svg><use href="#wf-mango"/></svg></span><span class="wy-o" style="--n:1" aria-hidden="true"><svg><use href="#wf-leaf"/></svg></span><span class="wy-o" style="--n:2" aria-hidden="true"><svg><use href="#wf-mango"/></svg></span><span class="wy-o" style="--n:3" aria-hidden="true"><svg><use href="#wf-leaf"/></svg></span><span class="wy-o" style="--n:4" aria-hidden="true"><svg><use href="#wf-mango"/></svg></span><span class="wy-o" style="--n:5" aria-hidden="true"><svg><use href="#wf-leaf"/></svg></span><svg class="wy-badge" viewBox="0 0 100 100" aria-hidden="true"><path id="wb1" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0" fill="none"/><text><textPath href="#wb1" textLength="228">Real fruit pulp ✦ NVITA ✦</textPath></text><text class="st" x="50" y="60">✦</text></svg><b class="wy-word" aria-hidden="true">REAL</b><div class="wy-juice" aria-hidden="true"><i></i><i></i></div><div class="wy-b"><span class="lit"><img src="assets/Green-Aam-Panha-Bottle.webp" alt="Aam Panna bottle"></span></div></div>
-<div class="wy-copy"><div class="wy-num">100%</div><h3>Real fruit experience</h3><p>Crafted to deliver authentic, vibrant taste in every sip.</p><ul><li style="--j:0">100% real pulp</li><li style="--j:1">Aam Panna</li><li style="--j:2">Vibrant taste</li></ul></div>
+<div class="wy-art"><i class="wy-rays" aria-hidden="true"></i><div class="wy-rib" aria-hidden="true"><div>Real taste ✦ Real taste ✦ Real taste ✦ Real taste ✦ Real taste ✦ Real taste ✦ Real taste ✦ Real taste ✦ Real taste ✦ Real taste ✦ Real taste ✦ Real taste ✦ </div></div><span class="wy-o" style="--n:0" aria-hidden="true"><svg><use href="#wf-mango"/></svg></span><span class="wy-o" style="--n:1" aria-hidden="true"><svg><use href="#wf-leaf"/></svg></span><span class="wy-o" style="--n:2" aria-hidden="true"><svg><use href="#wf-mango"/></svg></span><span class="wy-o" style="--n:3" aria-hidden="true"><svg><use href="#wf-leaf"/></svg></span><span class="wy-o" style="--n:4" aria-hidden="true"><svg><use href="#wf-mango"/></svg></span><span class="wy-o" style="--n:5" aria-hidden="true"><svg><use href="#wf-leaf"/></svg></span><svg class="wy-badge" viewBox="0 0 100 100" aria-hidden="true"><path id="wb1" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0" fill="none"/><text><textPath href="#wb1" textLength="228">Real taste ✦ NVITA ✦</textPath></text><text class="st" x="50" y="60">✦</text></svg><b class="wy-word" aria-hidden="true">REAL</b><div class="wy-juice" aria-hidden="true"><i></i><i></i></div><div class="wy-b"><span class="lit"><img src="assets/Green-Aam-Panha-Bottle.webp" alt="Aam Panna bottle"></span></div></div>
+<div class="wy-copy"><div class="wy-num">100%</div><h3>Real taste</h3><p>Crafted to deliver authentic, vibrant taste in every sip.</p><ul><li style="--j:0">100% real taste</li><li style="--j:1">Aam Panna</li><li style="--j:2">Vibrant taste</li></ul></div>
 </article>
 <article class="wy-sc wy2" style="--dc:#ff6a1f">
 <div class="wy-art"><i class="wy-rays" aria-hidden="true"></i><div class="wy-rib" aria-hidden="true"><div>No refined sugar ✦ No refined sugar ✦ No refined sugar ✦ No refined sugar ✦ No refined sugar ✦ No refined sugar ✦ No refined sugar ✦ No refined sugar ✦ No refined sugar ✦ No refined sugar ✦ No refined sugar ✦ No refined sugar ✦ </div></div><span class="wy-o" style="--n:0" aria-hidden="true"><svg><use href="#wf-melon"/></svg></span><span class="wy-o" style="--n:1" aria-hidden="true"><svg><use href="#wf-leaf"/></svg></span><span class="wy-o" style="--n:2" aria-hidden="true"><svg><use href="#wf-melon"/></svg></span><span class="wy-o" style="--n:3" aria-hidden="true"><svg><use href="#wf-melon"/></svg></span><span class="wy-o" style="--n:4" aria-hidden="true"><svg><use href="#wf-leaf"/></svg></span><span class="wy-o" style="--n:5" aria-hidden="true"><svg><use href="#wf-melon"/></svg></span><svg class="wy-badge" viewBox="0 0 100 100" aria-hidden="true"><path id="wb2" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0" fill="none"/><text><textPath href="#wb2" textLength="228">No refined sugar ✦ NVITA ✦</textPath></text><text class="st" x="50" y="60">✦</text></svg><b class="wy-word" aria-hidden="true">ZERO</b><i class="wy-cube" style="--x:-130px;--y:-110px"></i><i class="wy-cube" style="--x:110px;--y:-140px"></i><i class="wy-cube" style="--x:-150px;--y:20px"></i><i class="wy-cube" style="--x:140px;--y:-20px"></i><i class="wy-cube" style="--x:-100px;--y:120px"></i><i class="wy-cube" style="--x:120px;--y:110px"></i><i class="wy-cube" style="--x:10px;--y:-170px"></i><i class="wy-cube" style="--x:-60px;--y:-60px"></i><i class="wy-cube" style="--x:70px;--y:60px"></i><div class="wy-b"><span class="lit"><img src="assets/Orange-MuskMellon-Bottle.webp" alt="Muskmelon bottle"></span></div></div>
@@ -560,7 +561,7 @@ main,footer{position:relative;background:var(--paper)}
 <div class="wy-art"><b class="wy-word" aria-hidden="true">GO GO</b><div class="wy-b" style="--d:-1"><span class="lit"><img src="assets/Green-Aam-Panha-Bottle.webp" alt="Aam Panna bottle"></span></div><div class="wy-b" style="--d:0"><span class="lit"><img src="assets/Yellow-Lemon-Bottle.webp" alt="Lemon Mint Cooler bottle"></span></div><div class="wy-b" style="--d:1"><span class="lit"><img src="assets/Orange-MuskMellon-Bottle.webp" alt="Muskmelon bottle"></span></div></div>
 <div class="wy-copy"><div class="wy-num">Go!</div><h3>Everyday lifestyle fit</h3><p>Made for your fast, active, on-the-go life.</p><ul><li style="--j:0">Grab and go</li></ul></div>
 </article>
-<div class="wy-tabs"><button type="button">Real fruit</button><button type="button">No sugar</button><button type="button">Hydrate</button><button type="button">On the go</button></div>
+<div class="wy-tabs"><button type="button">Real taste</button><button type="button">No sugar</button><button type="button">Hydrate</button><button type="button">On the go</button></div>
 </div>
 </section>
 
@@ -622,10 +623,10 @@ main,footer{position:relative;background:var(--paper)}
 <section class="sec fbk" id="reviews">
 <div class="wrap"><div class="sech reveal"><h2>Customer feedback</h2><p>Sample text for now. Real reviews will appear here after launch.</p></div></div>
 <div class="rv">
-<article class="rc" style="--c:#e3f5b6"><p>“Placeholder: tastes just like the aam panna from home.”</p><div><b>A</b><span>Customer name<br>City (sample)</span></div></article>
-<article class="rc" style="--c:#ffd9c0"><p>“Placeholder: refreshing, and not too sweet.”</p><div><b>B</b><span>Customer name<br>City (sample)</span></div></article>
-<article class="rc" style="--c:#cdefe0"><p>“Placeholder: my new drink after a workout.”</p><div><b>C</b><span>Gym partner<br>City (sample)</span></div></article>
-<article class="rc" style="--c:#ffd4e1"><p>“Placeholder: our café guests keep asking for it.”</p><div><b>D</b><span>Café owner<br>City (sample)</span></div></article>
+<article class="rc" style="--c:#e3f5b6"><p>"Placeholder: tastes just like the aam panna from home."</p><div><b>A</b><span>Customer name<br>City (sample)</span></div></article>
+<article class="rc" style="--c:#ffd9c0"><p>"Placeholder: refreshing, and not too sweet."</p><div><b>B</b><span>Customer name<br>City (sample)</span></div></article>
+<article class="rc" style="--c:#cdefe0"><p>"Placeholder: my new drink after a workout."</p><div><b>C</b><span>Gym partner<br>City (sample)</span></div></article>
+<article class="rc" style="--c:#ffd4e1"><p>"Placeholder: our café guests keep asking for it."</p><div><b>D</b><span>Café owner<br>City (sample)</span></div></article>
 </div>
 </section>
 
@@ -709,7 +710,7 @@ const po=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('o
 $$('.hero,.pin,.partner,.why,.fbk,.mshow').forEach(e=>po.observe(e));
 
 /* section bubbles */
-if(!rm)$$('[data-b]').forEach(bx=>{const n=Math.ceil(bx.dataset.b*(small?.45:1));
+if(!rm)$$('[data-b]').forEach(bx=>{const n=Math.ceil(bx.dataset.b*(small?.3:1));
 for(let i=0;i<n;i++){const b=document.createElement('i'),s=6+Math.random()*20|0;b.className='bb';
 b.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;--sx:${Math.random()*70-35}px;--o:${.35+Math.random()*.5};animation-duration:${13+Math.random()*14}s;animation-delay:${-Math.random()*22}s`;bx.appendChild(b)}});
 
@@ -745,21 +746,45 @@ $$('.gt').forEach(g=>{const open=()=>{const im=$('img',g);li.src=im.src;li.alt=i
 lb.onclick=e=>{if(e.target!==li)lb.classList.remove('show')};
 addEventListener('keydown',e=>{if(e.key==='Escape'){setMenu(false);lb.classList.remove('show')}});
 
-/* scroll engine */
+/* scroll engine: a single rAF-driven ticker reads scrollY once per frame and
+   caches section geometry across resizes instead of calling getBoundingClientRect
+   inside the scroll handler itself. This is what removes the mobile stutter:
+   scroll listeners no longer force layout synchronously on every native scroll tick. */
 const hero=$('#home'),sc=$('#products'),pin=$('.pin'),its=$$('.it'),tabs=$$('.tabs button'),scr=$$('[data-scrub]');
-let ly=scrollY,busy=false;const prog=$('.prog');
-function update(){busy=false;const y=scrollY,vh=innerHeight;
-hero.style.setProperty('--hp',cl(y/(hero.offsetHeight*.9),0,1));
-const r=sc.getBoundingClientRect(),raw=cl(-r.top/Math.max(1,r.height-pin.offsetHeight),0,1)*2,i=Math.floor(raw),u=cl((raw-i-.1)/.8,0,1),f=Math.min(2,i+u*u*(3-2*u));
+const prog=$('.prog');
+let ly=scrollY,vh=innerHeight,docH=1;
+let heroH=0,scTop=0,scH=0,pinH=0;
+const scrB=scr.map(s=>({el:s,top:0,h:0}));
+function measure(){
+vh=innerHeight;
+heroH=hero.offsetHeight;
+pinH=pin.offsetHeight;
+const scRect=sc.getBoundingClientRect(),y0=scrollY;
+scTop=scRect.top+y0;scH=scRect.height;
+docH=Math.max(1,R.scrollHeight-vh);
+for(const o of scrB){const b=o.el.getBoundingClientRect();o.top=b.top+y0;o.h=b.height}
+}
+let raf=0,tgt=scrollY,lastT=0;
+function frame(now){raf=0;const y=tgt,vhc=vh;
+hero.style.setProperty('--hp',cl(y/(heroH*.9),0,1));
+const raw=cl(-(scTop-y)/Math.max(1,scH-pinH),0,1)*2,i=Math.floor(raw),u=cl((raw-i-.1)/.8,0,1),f=Math.min(2,i+u*u*(3-2*u));
 for(const el of its){const d=el.dataset.i-f;el.style.setProperty('--d',d);el.style.setProperty('--a',Math.min(1,Math.abs(d)))}
 tabs.forEach((t,n)=>t.classList.toggle('on',n===Math.round(f)));
-for(const s of scr){const b=s.getBoundingClientRect();s.style.setProperty('--pc',cl((b.top+b.height/2-vh/2)/(vh/2+b.height/2),-1,1))}
+for(const o of scrB){const mid=o.top-y+o.h/2-vhc/2;o.el.style.setProperty('--pc',cl(mid/(vhc/2+o.h/2),-1,1))}
 nav.classList.toggle('solid',y>20);
-prog.style.setProperty('--sp',y/Math.max(1,R.scrollHeight-vh));
+prog.style.setProperty('--sp',y/docH);
 if(!menu.classList.contains('open')){if(y>ly+6&&y>140)nav.classList.add('hide');else if(y<ly-6||y<80)nav.classList.remove('hide')}ly=y;
-if(!fine)light(innerWidth*(.5+.38*Math.sin(y/520)),vh*.2)}
-const onScroll=()=>{if(!busy){busy=true;requestAnimationFrame(update)}};
-addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);addEventListener('load',onScroll);update();
+let more=false;
+if(window.__whyTick)more=window.__whyTick(now,lastT);
+lastT=now;
+if(tgt!==scrollY||more)raf=requestAnimationFrame(frame)}
+const queue=()=>{tgt=scrollY;if(!raf)raf=requestAnimationFrame(frame)};
+let remeasureRaf=0;
+const onResize=()=>{if(remeasureRaf)return;remeasureRaf=requestAnimationFrame(()=>{remeasureRaf=0;measure();queue()})};
+addEventListener('scroll',queue,{passive:true});
+addEventListener('resize',onResize,{passive:true});
+addEventListener('load',()=>{measure();queue()});
+measure();queue();
 tabs.forEach((t,i)=>t.onclick=()=>{const r=sc.getBoundingClientRect();scrollTo({top:scrollY+r.top+i/2*(r.height-pin.offsetHeight)+1,behavior:rm?'auto':'smooth'})});
 
 /* marquee */
@@ -811,7 +836,7 @@ $('.toast',f).classList.add('show');f.reset()});
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;w.classList.toggle('calm',calm);
 const sc=[...w.querySelectorAll('.wy-sc')],tb=[...w.querySelectorAll('.wy-tabs button')],st=w.querySelector('.wy-stage'),U=3.35;
 w.classList.add('live');
-const c=v=>Math.min(1,Math.max(0,v)),sm=v=>v*v*(3-2*v);let q=0;
+const c=v=>Math.min(1,Math.max(0,v)),sm=v=>v*v*(3-2*v);
 let cur=-1;
 const splash=(s,x=0)=>{if(calm)return;const a=s.querySelector('.wy-art'),n=innerWidth<600?14:24;for(let i=0;i<n;i++){const d=document.createElement('i'),g=i/n*6.283,m=Math.min(innerWidth*.42,110+Math.random()*130);d.className='wy-drop';a.appendChild(d);
 d.animate([{transform:`rotate(${g}rad)`,opacity:1},{transform:`translate(${Math.cos(g)*m}px,${Math.sin(g)*m+x}px) rotate(${g+2}rad) scale(.3)`,opacity:0}],{duration:800+Math.random()*500,easing:'cubic-bezier(.15,.7,.3,1)'}).onfinish=()=>d.remove()}};
@@ -822,26 +847,35 @@ const on=a=>{if(a===cur)return;cur=a;const s=sc[a],first=!s.classList.contains('
 if(!a&&first){const z=performance.now(),go=n=>{const p=c((n-z)/1300);num.textContent=Math.round(100*(1-(1-p)**3))+'%';if(p<1)requestAnimationFrame(go)};requestAnimationFrame(go)}};
 if(!calm)st.addEventListener('pointermove',e=>{st.style.setProperty('--px',(e.clientX/innerWidth-.5).toFixed(2));st.style.setProperty('--py',(e.clientY/innerHeight-.5).toFixed(2))},{passive:true});
 const cp=sc.map(s=>s.querySelector('.wy-copy')),eq=()=>{cp.forEach(e=>e.style.minHeight='');const h=Math.max(...cp.map(e=>e.offsetHeight));cp.forEach(e=>e.style.minHeight=h+'px')};
-eq();addEventListener('resize',eq);if(document.fonts)document.fonts.ready.then(eq);
+eq();addEventListener('resize',eq);if(document.fonts)document.fonts.ready.then(()=>{eq();measureWhy()});
 const bg=sc.map((s,i)=>{const b=document.createElement('i');b.className='wy-bg wy'+(i+1);st.insertBefore(b,sc[0]);return b});
 [1,2].forEach(i=>sc[i].querySelector('.wy-art').insertAdjacentHTML('beforeend','<i class="wy-ring" aria-hidden="true"></i>'));
-let pos=null,last=0;
-function run(now){q=0;const r=w.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){pos=null;return}
-const goal=-r.top/(r.height-st.offsetHeight)*U,dt=Math.min(50,now-last||16);last=now;
+/* Geometry is cached on load/resize only, never read inside the per-frame tick:
+   that's what keeps this smooth on mobile, where getBoundingClientRect() calls
+   issued from a scroll handler are the single biggest cause of dropped frames. */
+let pos=null,wTop=0,wH=0,stH=0,wVisible=false;
+function measureWhy(){const r=w.getBoundingClientRect(),y0=scrollY;wTop=r.top+y0;wH=w.offsetHeight;stH=st.offsetHeight}
+function tickWhy(now,last){const y=scrollY;
+wVisible=(y+innerHeight>wTop)&&(y<wTop+wH);
+if(!wVisible){pos=null;return false}
+const goal=cl((y-wTop)/Math.max(1,wH-stH),0,1)*U,dt=Math.min(50,now-last||16);
 pos=pos===null?goal:pos+(goal-pos)*(1-Math.exp(-dt/120));
-if(Math.abs(goal-pos)<.001)pos=goal;else req();
-const t=pos;
+if(Math.abs(goal-pos)<.001)pos=goal;
+const t=pos,needsMore=Math.abs(goal-pos)>.001;
 sc.forEach((s,i)=>{const k=c(t-i+.6),e=i?sm(c((t-i+.6)/.7)):1,x=i<3?sm(c((t-i-.4)/.7)):0,show=e>0&&!(i<3&&t>i+1.12);
 const ct=(i===1||i===2)&&e<1?((1-e)*100).toFixed(2)+'%':'-15%',cb=i<2&&x>0?(x*100).toFixed(2)+'%':'-15%';
 s.style.setProperty('--ct',ct);s.style.setProperty('--cb',cb);s.style.setProperty('--bo',i===2&&x>0?0:1);bg[i].style.opacity=e.toFixed(3);
 const v={'--co':x>0?c(1-2*x):i?c(2*e-1):1,'--k':k,'--s':i===3?sm(c((e-.4)/.6)):sm(c(k/.65)),'--e':e,'--x':x};for(const n in v)s.style.setProperty(n,v[n].toFixed(4));
 s.style.visibility=show?'visible':'hidden';s.classList.toggle('idle',!show);
 tb[i].style.setProperty('--f',c(t-i+.5).toFixed(3))});
-w.classList.toggle('dark',t>2.75);if(r.top<innerHeight*.5)on(Math.min(3,Math.max(0,Math.floor(t+.25))))}
-const req=()=>{q=q||requestAnimationFrame(run)};
-addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
-tb.forEach((b,i)=>b.onclick=()=>scrollTo({top:scrollY+w.getBoundingClientRect().top+(i&&i+.15)/U*(w.offsetHeight-st.offsetHeight)+1,behavior:calm?'auto':'smooth'}));
-run()})();
+w.classList.toggle('dark',t>2.75);if((wTop-y)<innerHeight*.5)on(Math.min(3,Math.max(0,Math.floor(t+.25))));
+return needsMore}
+addEventListener('resize',()=>{measureWhy()},{passive:true});
+addEventListener('load',measureWhy);
+measureWhy();
+tb.forEach((b,i)=>b.onclick=()=>scrollTo({top:wTop+(i&&i+.15)/U*(wH-stH)+1,behavior:calm?'auto':'smooth'}));
+window.__whyTick=tickWhy;
+})();
 </script>
 </body>
 </html>
