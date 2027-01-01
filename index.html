@@ -6,15 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Traditional Indian summer drinks with no refined sugar: Aam Panna, Lemon Mint Cooler and Muskmelon. Launching 2027.">
 <meta name="theme-color" content="#f7fbf6">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="NVITA">
-<meta property="og:url" content="https://nvita.in/">
-<meta property="og:title" content="NVITA — Sip Better. Live Fresher.">
-<meta property="og:description" content="Aam Panna, Lemon Mint Cooler and Muskmelon with no refined sugar. Launching 14 February 2027.">
-<meta property="og:image" content="https://nvita.in/assets/nvita-share.jpg?v=3">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/Nvita.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/Nvita.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -382,16 +373,12 @@ h1{font-size:clamp(2.6rem,12.8vw,3.7rem)}
 .pc h3{font-size:1.55rem;color:var(--lime);margin-bottom:8px}
 .pc p{font-size:.95rem;margin-bottom:20px}
 .fr{display:flex;flex-direction:column;gap:12px}
-.fr input,.fr textarea{font-family:inherit;resize:none;width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:15px 18px;font-size:16px;color:var(--paper)}
-.fr input:focus,.fr textarea:focus{outline:none;border-color:var(--lime)}
+.fr input{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:15px 18px;font-size:16px;color:var(--paper)}
+.fr input:focus{outline:none;border-color:var(--lime)}
 .fr button{background:var(--lime);color:var(--ink);border:0;font-weight:700;padding:16px;border-radius:16px;cursor:pointer;transition:background .3s}
 .fr button:hover{background:var(--mango)}
 .toast{display:none;font-size:.9rem;font-weight:600;color:var(--lime)}
 .toast.show{display:block}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fr .alt{background:transparent;color:var(--lime);border:2px solid var(--lime)}
-.fr .alt:hover{background:var(--lime);color:var(--ink)}
-@media(max-width:420px){.acts{grid-template-columns:1fr}}
 @media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr)}.partner{margin:0 8px;border-radius:32px}.pc{padding:24px 18px}}
 
 .cw{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,48px)}
@@ -399,6 +386,11 @@ h1{font-size:clamp(2.6rem,12.8vw,3.7rem)}
 .ci>p{color:var(--ink2);margin-bottom:26px}
 .cl{display:flex;align-items:center;gap:14px;margin-bottom:14px;font-weight:500}
 .ic{min-width:64px;padding:8px 0;border-radius:99px;border:2px solid var(--ink);background:#eaf6f0;text-align:center;font-size:.76rem;font-weight:700}
+.ic.icn{min-width:44px;width:44px;height:44px;padding:0;display:grid;place-items:center}
+.ic.icn svg{width:20px;height:20px}
+.cl a.wa-link{display:inline-flex;align-items:center;gap:8px}
+.cl a.wa-link .ic.icn{background:#e8f9ee;border-color:#25d366}
+.cl a.wa-link .ic.icn svg{fill:#1c8a4e}
 .map{border-radius:30px;overflow:hidden;min-height:320px;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--lime)}
 .map iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
 @media(max-width:860px){.cw{grid-template-columns:minmax(0,1fr)}}
@@ -497,7 +489,7 @@ main,footer{position:relative;background:var(--paper)}
 <div class="bubbles" data-b="16"></div>
 <div class="wrap hg">
 <div class="hc">
-<span class="eyebrow rise" style="--t:.1s"><i></i>LAUNCHING 14 FEBRUARY 2027</span>
+<span class="eyebrow rise" style="--t:.1s"><i></i>LAUNCHING THIS FEBRUARY</span>
 <h1 aria-label="Sip better. Live fresher.">
 <span class="ln"><span data-s style="--t:.15s">Sip better.</span></span>
 <span class="ln"><span class="ol" data-s style="--t:.5s">Live</span> <span class="ac">fresher.</span></span>
@@ -616,7 +608,7 @@ main,footer{position:relative;background:var(--paper)}
 <div class="stats">
 <div class="stat reveal"><div class="num" data-f="1990" data-t="2027">2027</div><div class="lbl">Our launch year</div></div>
 <div class="stat reveal" style="--i:1"><div class="num" data-f="0" data-t="3">3</div><div class="lbl">Flavors in the lineup, more brewing</div></div>
-<div class="stat reveal" style="--i:2"><div class="num" data-f="12" data-t="0" data-u="g">0g</div><div class="lbl">Refined sugar, ever</div></div>
+<div class="stat reveal" style="--i:2"><div class="num" data-f="12" data-t="0" data-u="g">0g</div><div class="lbl">Refined sugar</div></div>
 </div></div>
 </section>
 
@@ -649,9 +641,9 @@ main,footer{position:relative;background:var(--paper)}
 <div class="sech reveal"><h2>Partner with us</h2><p>Bring NVITA to your shelf, café, gym or region.</p></div>
 <div class="pg">
 <div class="pc reveal"><h3>Become a Distributor</h3><p>Tell us about your network and we'll get back within 48 hours.</p>
-<form class="fr" data-form="Distributor enquiry"><input type="text" name="who" placeholder="Full name" required autocomplete="name"><input type="tel" name="phone" placeholder="Phone number" required autocomplete="tel"><input type="text" name="place" placeholder="City / Region" required><textarea name="note" rows="3" maxlength="500" placeholder="Your message (optional)" aria-label="Your message"></textarea><div class="acts"><button type="submit" value="wa">Send on WhatsApp</button><button type="submit" value="mail" class="alt">Send by email</button></div><div class="toast" role="status"></div></form></div>
+<form class="fr" data-form="Distributor enquiry"><input type="text" placeholder="Full name" required autocomplete="name"><input type="tel" placeholder="Phone number" required autocomplete="tel"><input type="text" placeholder="City / Region" required><button type="submit">Send on WhatsApp</button><div class="toast" role="status">Press send in WhatsApp to complete your enquiry.</div></form></div>
 <div class="pc reveal" style="--i:1"><h3>Retailer Enquiry</h3><p>Stock NVITA at your store, café or gym. Let's talk.</p>
-<form class="fr" data-form="Retailer enquiry"><input type="text" name="who" placeholder="Store / Café / Gym name" required><input type="tel" name="phone" placeholder="Phone number" required autocomplete="tel"><input type="text" name="place" placeholder="Area / Locality" required><textarea name="note" rows="3" maxlength="500" placeholder="Your message (optional)" aria-label="Your message"></textarea><div class="acts"><button type="submit" value="wa">Send on WhatsApp</button><button type="submit" value="mail" class="alt">Send by email</button></div><div class="toast" role="status"></div></form></div>
+<form class="fr" data-form="Retailer enquiry"><input type="text" placeholder="Store / Café / Gym name" required><input type="tel" placeholder="Phone number" required autocomplete="tel"><input type="text" placeholder="Area / Locality" required><button type="submit">Send on WhatsApp</button><div class="toast" role="status">Press send in WhatsApp to complete your enquiry.</div></form></div>
 </div></div>
 </section>
 
@@ -659,9 +651,10 @@ main,footer{position:relative;background:var(--paper)}
 <div class="wrap cw">
 <div class="ci reveal"><h2>Let's talk</h2>
 <p>Questions about flavors, bulk orders or distribution? Drop us a message.</p>
-<div class="cl"><span class="ic">Based</span><span>Pune, Maharashtra, India</span></div>
-<div class="cl"><span class="ic">Call</span><a href="tel:+917058030903">+91 70580 30903</a></div>
-<div class="cl"><span class="ic">Mail</span><a href="mailto:contact@nvita.in">contact@nvita.in</a></div></div>
+<div class="cl"><span class="ic icn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span>Pune, Maharashtra, India</span></div>
+<div class="cl"><span class="ic icn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></span><a href="tel:+917058030903">+91 70580 30903</a></div>
+<div class="cl"><a class="wa-link" href="https://wa.me/917058030903" target="_blank" rel="noopener"><span class="ic icn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span>Chat on WhatsApp</span></a></div>
+<div class="cl"><span class="ic icn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="m22 6-10 7L2 6"/></svg></span><a href="mailto:nvitadrinks@gmail.com">nvitadrinks@gmail.com</a></div></div>
 <div class="map reveal" style="--i:1"><iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Pune,Maharashtra&output=embed"></iframe></div>
 </div>
 </section>
@@ -844,31 +837,19 @@ const now=performance.now();if(now-lastB>(down?26:90)){lastB=now;bub(tx,ty-sz*.3
 light(tx,ty);
 const mx=(tx/innerWidth-.5)*2,my=(ty/innerHeight-.5)*2;
 for(const el of [hero,pin]){el.style.setProperty('--mx',mx);el.style.setProperty('--my',my)}},{passive:true});
-document.addEventListener('pointerover',e=>{base=e.target.closest('a,button,input,textarea,.pn,.gt')?52:34;if(!down)st=base});
-addEventListener('pointerdown',e=>{if(e.button||e.target.closest('input,textarea'))return;down=true;lastY=e.clientY;st=96;cu.classList.remove('pop');R.classList.add('drag')});
+document.addEventListener('pointerover',e=>{base=e.target.closest('a,button,input,.pn,.gt')?52:34;if(!down)st=base});
+addEventListener('pointerdown',e=>{if(e.button||e.target.closest('input'))return;down=true;lastY=e.clientY;st=96;cu.classList.remove('pop');R.classList.add('drag')});
 const up=()=>{if(!down)return;down=false;st=base;R.classList.remove('drag');cu.classList.add('pop');for(let i=0;i<8;i++)bub(x+(Math.random()-.5)*60,y+(Math.random()-.5)*40,true)};
 addEventListener('pointerup',up);addEventListener('pointercancel',up);addEventListener('blur',up);
 R.addEventListener('mouseleave',()=>{cu.classList.remove('on');up()});
 const cs=document.createElement('style');cs.textContent='*{cursor:none!important}';document.head.appendChild(cs);
 $$('.mag').forEach(b=>{b.onpointermove=e=>{const r=b.getBoundingClientRect();b.style.translate=`${((e.clientX-r.left)/r.width-.5)*14}px ${((e.clientY-r.top)/r.height-.5)*10}px`};b.onpointerleave=()=>b.style.translate=''})}
 
-/* forms send the details to WhatsApp or email */
-const WA='917058030903',MAIL='contact@nvita.in',SITE='https://nvita.in';
+/* forms open WhatsApp with the details filled in */
 $$('form[data-form]').forEach(f=>f.onsubmit=e=>{e.preventDefault();
-const mail=e.submitter&&e.submitter.value==='mail',dist=f.dataset.form.startsWith('Distributor');
-const v=n=>f.elements[n].value.trim(),toast=$('.toast',f);
-const intro=dist?'I would like to become an NVITA distributor. Please share the details and next steps.':'I would like to stock NVITA at my outlet. Please share pricing and order details.';
-const rows=[['👤',dist?'Name':'Business',v('who')],['📞','Phone',v('phone')],['📍',dist?'City / Region':'Area / Locality',v('place')]];
-if(v('note'))rows.push(['💬','Message',v('note')]);
-if(mail){
-const body=['Hello NVITA team,','',intro,'',...rows.map(([,k,x])=>k+': '+x),'','Looking forward to hearing from you.','',SITE].join('\n').replace(/\r?\n/g,'\r\n');
-location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(f.dataset.form+' - '+v('who'))+'&body='+encodeURIComponent(body);
-toast.textContent='Press send in your email app. Nothing opened? Write to '+MAIL;
-}else{
-const text=['*New '+f.dataset.form+'* '+(dist?'🤝':'🏪'),'','Hello NVITA team! 👋',intro,'',...rows.map(([i,k,x])=>i+' *'+k+':* '+x),'','Looking forward to hearing from you.','',SITE].join('\n');
-window.open('https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent(text),'_blank','noopener');
-toast.textContent='Press send in WhatsApp to complete your enquiry.';f.reset()}
-toast.classList.add('show')});
+const text=[f.dataset.form,...$$('input',f).map(i=>i.placeholder+': '+i.value)].join('\n');
+window.open('https://wa.me/917058030903?text='+encodeURIComponent(text),'_blank','noopener');
+$('.toast',f).classList.add('show');f.reset()});
 })();
 
 /* Why NVITA scroll story */
